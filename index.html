@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Sainte Edwige — Gestion Scolaire</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root[data-theme="light"]{
+  --bg:#F5F7FF;--sidebar:#FFFFFF;--card:#FFFFFF;--card2:#F0F3FF;
+  --border:#E4E9F8;--text:#1A1F3C;--muted:#6B7699;--input-bg:#FFFFFF;
+  --topbar:#FFFFFF;--nav-hover:#F0F3FF;--shadow:0 1px 4px rgba(26,31,60,0.07);--shadow-md:0 4px 16px rgba(26,31,60,0.10);
+}
+:root[data-theme="dark"]{
+  --bg:#0D1117;--sidebar:#161B22;--card:#161B22;--card2:#0D1117;
+  --border:#21262D;--text:#E6EDF3;--muted:#8B949E;--input-bg:#0D1117;
+  --topbar:#161B22;--nav-hover:#0D1117;--shadow:0 1px 4px rgba(0,0,0,0.3);--shadow-md:0 4px 16px rgba(0,0,0,0.4);
+}
+:root{
+  --primary:#3D5AF1;--primary-light:#EEF1FE;--primary-dark:#2941D4;
+  --green:#0CC883;--green-light:#E6FBF3;
+  --orange:#FF8B3D;--orange-light:#FFF3E9;
+  --red:#F03D3D;--red-light:#FEF0F0;
+  --purple:#8B5CF6;--purple-light:#F3EFFE;
+  --teal:#06B6D4;--teal-light:#E0F9FF;
+  --gold:#D4A017;--gold-light:#FDF8E7;
+  --font:'DM Sans',sans-serif;--head:'Playfair Display',serif;
+}
+[data-theme="dark"] .bg-green{background:rgba(12,200,131,0.15)!important;color:#34EEA0!important;}
+[data-theme="dark"] .bg-blue{background:rgba(61,90,241,0.2)!important;color:#7B9BFF!important;}
+[data-theme="dark"] .bg-orange{background:rgba(255,139,61,0.15)!important;color:#FFA96B!important;}
+[data-theme="dark"] .bg-red{background:rgba(240,61,61,0.15)!important;color:#FF7575!important;}
+[data-theme="dark"] .bg-purple{background:rgba(139,92,246,0.15)!important;color:#B39EFF!important;}
+[data-theme="dark"] .bg-teal{background:rgba(6,182,212,0.15)!important;color:#5FE0F2!important;}
+[data-theme="dark"] .bg-gold{background:rgba(212,160,23,0.15)!important;color:#F0C842!important;}
+[data-theme="dark"] .nav-item.active{background:rgba(61,90,241,0.2)!important;color:#7B9BFF!important;}
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea{background:var(--input-bg);color:var(--text);border-color:var(--border);}
+
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;}
+
+/* ===== LOGIN ===== */
+#loginPage{display:flex;min-height:100vh;}
+.login-left{flex:1;background:linear-gradient(145deg,#1A1F3C 0%,#3D5AF1 60%,#6B7AF7 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;position:relative;overflow:hidden;}
+.login-left::before{content:'';position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,0.04);}
+.login-left::after{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.05);}
+.ll-brand{position:relative;z-index:1;text-align:center;margin-bottom:40px;}
+.ll-logo{font-family:var(--head);font-size:2.8rem;font-weight:800;color:#fff;line-height:1.1;margin-bottom:8px;}
+.ll-logo span{color:#A5B4FC;}
+.ll-tagline{color:rgba(255,255,255,0.65);font-size:0.95rem;}
+.ll-features{position:relative;z-index:1;width:100%;max-width:320px;}
+.ll-feat{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:12px 16px;margin-bottom:10px;backdrop-filter:blur(8px);}
+.ll-feat-icon{font-size:1.2rem;width:28px;text-align:center;}
+.ll-feat-text{font-size:0.84rem;color:#fff;}
+.login-right{width:100%;max-width:460px;flex-shrink:0;background:var(--sidebar);display:flex;align-items:center;justify-content:center;padding:40px;}
+.login-box{width:100%;}
+.login-title{font-family:var(--head);font-size:2rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+.login-sub{font-size:0.88rem;color:var(--muted);margin-bottom:28px;}
+.role-tabs{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:20px;gap:2px;}
+.role-tab{flex:1;text-align:center;padding:9px 6px;border-radius:9px;cursor:pointer;font-size:0.78rem;font-weight:600;color:var(--muted);transition:.2s;border:none;background:none;font-family:var(--font);}
+.role-tab.active{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(61,90,241,0.35);}
+.hint{font-size:0.72rem;color:var(--muted);margin-top:12px;text-align:center;padding:10px;background:var(--bg);border-radius:8px;border:1px solid var(--border);}
+.hint b{color:var(--primary);}
+
+/* ===== APP ===== */
+#appPage{display:none;min-height:100vh;}
+.app-layout{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{width:240px;background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;box-shadow:var(--shadow);transition:transform .3s ease,width .3s ease;z-index:200;}
+.sidebar.collapsed{width:0;overflow:hidden;}
+.logo-area{padding:18px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--primary),#6B7AF7);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.logo-text{font-family:var(--head);font-size:0.95rem;font-weight:700;color:var(--text);line-height:1.2;}
+.logo-sub{font-size:0.6rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.nav{padding:10px 8px;flex:1;overflow-y:auto;}
+.nav-section{font-size:0.58rem;color:var(--muted);letter-spacing:2px;padding:10px 10px 4px;text-transform:uppercase;font-weight:600;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:10px;cursor:pointer;margin-bottom:2px;color:var(--muted);font-size:0.83rem;font-weight:500;transition:.15s;white-space:nowrap;}
+.nav-item:hover{background:var(--nav-hover);color:var(--text);}
+.nav-item.active{background:var(--primary-light);color:var(--primary);font-weight:600;}
+.nav-badge{margin-left:auto;background:var(--red);color:#fff;font-size:0.58rem;padding:2px 7px;border-radius:20px;}
+.sidebar-bottom{padding:10px 8px;border-top:1px solid var(--border);}
+.user-card{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--border);}
+.user-ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--primary),#6B7AF7);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.75rem;color:#fff;flex-shrink:0;}
+.user-name{font-size:0.8rem;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.user-role{font-size:0.65rem;color:var(--muted);}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+.topbar{padding:0 20px;height:58px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--topbar);flex-shrink:0;box-shadow:var(--shadow);gap:10px;}
+.topbar-left{display:flex;align-items:center;gap:10px;min-width:0;}
+.menu-btn{width:36px;height:36px;border-radius:9px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:1rem;}
+.page-title-bar{font-family:var(--head);font-size:1rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.topbar-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.search-box{display:flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:7px 12px;transition:.2s;min-width:0;}
+.search-box:focus-within{border-color:var(--primary);}
+.search-box input{background:none;border:none;outline:none;color:var(--text);font-size:0.82rem;font-family:var(--font);min-width:0;width:140px;}
+.search-box input::placeholder{color:var(--muted);}
+.logout-btn{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:8px;background:var(--red-light);color:var(--red);border:1px solid #FECACA;cursor:pointer;font-size:0.76rem;font-weight:600;font-family:var(--font);white-space:nowrap;}
+[data-theme="dark"] .logout-btn{background:rgba(240,61,61,0.12);border-color:rgba(240,61,61,0.25);}
+.content{flex:1;overflow-y:auto;padding:18px 20px;}
+
+/* OVERLAY for mobile sidebar */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:150;}
+.sidebar-overlay.active{display:block;}
+
+/* FORMS */
+label{display:block;font-size:0.68rem;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:1px;font-weight:600;}
+input,select,textarea{width:100%;background:var(--input-bg);border:1px solid var(--border);border-radius:9px;padding:9px 12px;color:var(--text);font-size:0.84rem;font-family:var(--font);outline:none;transition:.2s;}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(61,90,241,0.1);}
+select option{background:var(--input-bg);color:var(--text);}
+textarea{resize:vertical;min-height:65px;}
+
+/* BUTTONS */
+.btn{padding:8px 16px;border-radius:9px;font-size:0.82rem;font-weight:600;cursor:pointer;border:none;font-family:var(--font);transition:.2s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(61,90,241,0.25);}
+.btn-primary:hover{background:var(--primary-dark);}
+.btn-outline{background:var(--card);color:var(--text);border:1px solid var(--border);}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary);}
+.btn-danger{background:var(--red-light);color:var(--red);border:1px solid #FECACA;}
+[data-theme="dark"] .btn-danger{background:rgba(240,61,61,0.12);border-color:rgba(240,61,61,0.25);}
+.btn-green{background:var(--green-light);color:var(--green);border:1px solid #A7F3D0;}
+.btn-teal{background:var(--teal-light);color:var(--teal);border:1px solid #A5F3FC;}
+.btn-purple{background:var(--purple-light);color:var(--purple);border:1px solid #DDD6FE;}
+.btn-gold{background:var(--gold-light);color:var(--gold);border:1px solid #FDE68A;}
+.btn-sm{padding:5px 11px;font-size:0.73rem;}
+.btn-xs{padding:3px 8px;font-size:0.69rem;}
+
+/* CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:16px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:16px;transition:.2s;box-shadow:var(--shadow);}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.stat-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+.stat-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.si-blue{background:var(--primary-light);} .si-green{background:var(--green-light);} .si-orange{background:var(--orange-light);} .si-red{background:var(--red-light);} .si-purple{background:var(--purple-light);} .si-teal{background:var(--teal-light);} .si-gold{background:var(--gold-light);}
+[data-theme="dark"] .si-blue{background:rgba(61,90,241,0.18);}[data-theme="dark"] .si-green{background:rgba(12,200,131,0.15);}[data-theme="dark"] .si-orange{background:rgba(255,139,61,0.15);}[data-theme="dark"] .si-red{background:rgba(240,61,61,0.15);}[data-theme="dark"] .si-purple{background:rgba(139,92,246,0.15);}[data-theme="dark"] .si-teal{background:rgba(6,182,212,0.15);}[data-theme="dark"] .si-gold{background:rgba(212,160,23,0.15);}
+.stat-label{font-size:0.67rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;}
+.stat-value{font-family:var(--head);font-size:1.8rem;font-weight:700;color:var(--text);margin-bottom:2px;}
+.stat-change{font-size:0.7rem;font-weight:500;}
+.up{color:var(--green);} .down{color:var(--red);}
+
+.panel{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow);}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+.panel-title{font-family:var(--head);font-size:0.92rem;font-weight:700;color:var(--text);}
+
+/* TABLE */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;min-width:400px;}
+th{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);background:var(--card2);font-weight:600;white-space:nowrap;}
+td{padding:9px 10px;font-size:0.8rem;border-bottom:1px solid var(--border);color:var(--text);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--card2);}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:0.67rem;font-weight:600;white-space:nowrap;}
+.bg-green{background:var(--green-light);color:var(--green);}
+.bg-blue{background:var(--primary-light);color:var(--primary);}
+.bg-orange{background:var(--orange-light);color:var(--orange);}
+.bg-red{background:var(--red-light);color:var(--red);}
+.bg-purple{background:var(--purple-light);color:var(--purple);}
+.bg-teal{background:var(--teal-light);color:var(--teal);}
+.bg-gold{background:var(--gold-light);color:var(--gold);}
+.av{display:flex;align-items:center;gap:8px;}
+.ava{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.66rem;font-weight:700;color:#fff;flex-shrink:0;}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,20,40,0.55);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(4px);padding:16px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.2);}
+.modal-title{font-family:var(--head);font-size:1rem;font-weight:700;color:var(--text);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fg{margin-bottom:0;} .fg.full{grid-column:1/-1;}
+.form-actions{display:flex;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border);flex-wrap:wrap;}
+
+/* TABS */
+.tab-bar{display:flex;gap:2px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:3px;margin-bottom:14px;flex-wrap:wrap;}
+.tab-btn{flex:1;min-width:70px;text-align:center;padding:6px 8px;border-radius:7px;cursor:pointer;font-size:0.76rem;font-weight:500;color:var(--muted);transition:.2s;border:none;background:none;font-family:var(--font);}
+.tab-btn.active{background:var(--card);color:var(--primary);font-weight:600;box-shadow:var(--shadow);}
+
+/* SEM TABS */
+.sem-tabs{display:flex;gap:10px;margin-bottom:16px;}
+.sem-tab{flex:1;text-align:center;padding:12px;border-radius:12px;cursor:pointer;border:2px solid var(--border);background:var(--card);transition:.2s;font-weight:600;font-size:0.83rem;font-family:var(--font);color:var(--text);}
+.sem-tab:hover{border-color:var(--primary);}
+.sem-tab.active.s1{border-color:var(--primary);background:var(--primary-light);color:var(--primary);}
+.sem-tab.active.s2{border-color:var(--purple);background:var(--purple-light);color:var(--purple);}
+[data-theme="dark"] .sem-tab.active.s1{background:rgba(61,90,241,0.18);color:#7B9BFF;}
+[data-theme="dark"] .sem-tab.active.s2{background:rgba(139,92,246,0.18);color:#B39EFF;}
+.sem-num{font-family:var(--head);font-size:1.4rem;font-weight:700;display:block;}
+
+/* TOAST */
+.toast-c{position:fixed;bottom:20px;right:16px;z-index:9999;display:flex;flex-direction:column;gap:7px;max-width:calc(100vw - 32px);}
+.toast-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px 16px;font-size:0.82rem;color:var(--text);box-shadow:var(--shadow-md);animation:slideIn .3s ease;display:flex;align-items:center;gap:8px;}
+.toast-item.success{border-left:4px solid var(--green);}
+.toast-item.error{border-left:4px solid var(--red);}
+.toast-item.info{border-left:4px solid var(--primary);}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px);}to{opacity:1;transform:translateX(0);}}
+
+/* EDT */
+.edt-grid{display:grid;gap:2px;background:var(--border);border-radius:10px;overflow:hidden;}
+.edt-hdr{background:var(--primary-light);padding:7px 5px;font-size:0.67rem;font-weight:700;color:var(--primary);text-align:center;text-transform:uppercase;}
+[data-theme="dark"] .edt-hdr{background:rgba(61,90,241,0.18);color:#7B9BFF;}
+.edt-time{background:var(--card2);padding:5px;font-size:0.63rem;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;}
+.edt-cell{background:var(--card);padding:3px;min-height:48px;}
+.edt-course{border-radius:6px;padding:5px 6px;font-size:0.67rem;font-weight:600;height:100%;}
+
+/* PRESENCE */
+.pres-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);gap:8px;}
+.pres-row:last-child{border-bottom:none;}
+.pres-btns{display:flex;gap:4px;flex-shrink:0;}
+.pres-btn{padding:4px 9px;border-radius:6px;border:1px solid var(--border);cursor:pointer;font-size:0.7rem;font-weight:600;font-family:var(--font);background:var(--card);color:var(--muted);transition:.2s;}
+.pres-btn.present{background:var(--green-light);color:var(--green);border-color:#A7F3D0;}
+.pres-btn.absent{background:var(--red-light);color:var(--red);border-color:#FECACA;}
+.pres-btn.retard{background:var(--orange-light);color:var(--orange);border-color:#FDE68A;}
+
+/* WELCOME */
+.wc{border-radius:14px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden;color:#fff;}
+.wc.blue{background:linear-gradient(135deg,#1A1F3C,#3D5AF1);}
+.wc.teal{background:linear-gradient(135deg,#0E7490,#06B6D4);}
+.wc.gold{background:linear-gradient(135deg,#92400E,#D97706);}
+.wc::before{content:'';position:absolute;right:-20px;top:-20px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.07);}
+.wc-name{font-family:var(--head);font-size:1.4rem;font-weight:700;margin-bottom:3px;}
+.wc-info{font-size:0.81rem;opacity:0.8;}
+.wc-badges{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;}
+.wc-badge{background:rgba(255,255,255,0.18);color:#fff;padding:3px 11px;border-radius:20px;font-size:0.72rem;font-weight:600;border:1px solid rgba(255,255,255,0.22);}
+
+/* BUDGET BAR */
+.bbar{background:var(--border);border-radius:5px;height:8px;overflow:hidden;margin:5px 0;}
+.bfill{height:100%;border-radius:5px;}
+
+/* FILIERE CARD */
+.fil-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:16px;box-shadow:var(--shadow);transition:.2s;margin-bottom:14px;}
+.fil-card:hover{box-shadow:var(--shadow-md);}
+.fc-prix{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-bottom:12px;}
+.fc-prix-item{background:var(--bg);border-radius:7px;padding:7px 10px;border:1px solid var(--border);}
+.fc-prix-label{font-size:0.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.fc-prix-val{font-size:0.81rem;font-weight:700;color:var(--primary);}
+
+/* MODULE CARD */
+.mod-card{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:11px;margin-bottom:7px;}
+.mc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:8px;}
+
+/* THEME TOGGLE */
+.theme-toggle{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:4px;gap:4px;}
+.theme-btn{flex:1;text-align:center;padding:9px 12px;border-radius:7px;cursor:pointer;font-size:0.8rem;font-weight:600;color:var(--muted);transition:.2s;border:none;background:none;font-family:var(--font);}
+.theme-btn.active{background:var(--card);color:var(--text);box-shadow:var(--shadow);}
+
+/* NOTE ROW */
+.note-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);gap:8px;}
+.note-row:last-child{border-bottom:none;}
+
+/* ADMIN LIST */
+.admin-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .sidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%);width:240px !important;}
+  .sidebar.mobile-open{transform:translateX(0);}
+  .login-left{display:none;}
+  .login-right{max-width:100%;padding:28px 20px;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .form-grid{grid-template-columns:1fr;}
+  .fg.full{grid-column:1;}
+  table{min-width:500px;}
+  .topbar{padding:0 14px;}
+  .content{padding:14px;}
+  .search-box input{width:100px;}
+  .sem-tabs{flex-direction:column;}
+  td,th{padding:7px 8px;font-size:0.77rem;}
+}
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .login-title{font-size:1.6rem;}
+  .modal{padding:18px;}
+  .wc-name{font-size:1.2rem;}
+  .btn-sm{padding:4px 9px;font-size:0.72rem;}
+  .btn-xs{padding:3px 7px;font-size:0.68rem;}
+}
+
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+  <div class="login-left">
+    <div class="ll-brand">
+      <div class="ll-logo">Sainte<br><span>Edwige</span></div>
+      <div class="ll-tagline">Système de Gestion Scolaire</div>
+    </div>
+    <div class="ll-features">
+      <div class="ll-feat"><span class="ll-feat-icon">👨‍💼</span><div class="ll-feat-text">Administration complète multi-admin</div></div>
+      <div class="ll-feat"><span class="ll-feat-icon">👨‍🏫</span><div class="ll-feat-text">Espace professeur — EDT PDF, notes, absences</div></div>
+      <div class="ll-feat"><span class="ll-feat-icon">🎓</span><div class="ll-feat-text">Espace étudiant — notes par semestre, bulletin</div></div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-box">
+      <div class="login-title">Connexion</div>
+      <div class="login-sub">Bienvenue sur votre espace 👋</div>
+      <div class="role-tabs">
+        <button class="role-tab active" onclick="setRole('admin',this)">👨‍💼 Admin</button>
+        <button class="role-tab" onclick="setRole('prof',this)">👨‍🏫 Prof</button>
+        <button class="role-tab" onclick="setRole('etudiant',this)">🎓 Étudiant</button>
+      </div>
+      <div style="margin-bottom:12px"><label id="loginLabel">Identifiant</label><input type="text" id="loginId" value="admin1"></div>
+      <div style="margin-bottom:16px"><label>Mot de passe</label><input type="password" id="loginPwd" value="admin123"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px" onclick="doLogin()">Se connecter →</button>
+      <div class="hint">Admin1: <b>admin1/admin123</b> · Admin2: <b>admin2/admin456</b><br>Prof: <b>PROF-001/prof123</b> · Étudiant: <b>ETU-001/kone123</b></div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="appPage">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+  <div class="app-layout">
+    <div class="sidebar" id="sidebarEl">
+      <div class="logo-area">
+        <div class="logo-icon">✝️</div>
+        <div><div class="logo-text">Sainte Edwige</div><div class="logo-sub" id="sidebarRole">Administration</div></div>
+      </div>
+      <nav class="nav" id="sidebarNav"></nav>
+      <div class="sidebar-bottom">
+        <div class="user-card">
+          <div class="user-ava" id="userAvatar">AD</div>
+          <div style="min-width:0"><div class="user-name" id="userName">Admin</div><div class="user-role" id="userRoleLabel">Administrateur</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="menu-btn" onclick="toggleSidebar()">☰</div>
+          <div class="page-title-bar" id="pageTitle">Tableau de bord</div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box" id="searchBox"><span style="color:var(--muted);font-size:0.9rem">🔍</span><input type="text" id="searchInput" placeholder="Rechercher..." oninput="doSearch(this.value)"></div>
+          <button class="logout-btn" onclick="doLogout()">🚪</button>
+        </div>
+      </div>
+      <div class="content" id="appContent"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-c" id="toastC"></div>
+<div class="modal-overlay" id="mainModal">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle"></div>
+    <div id="modalBody"></div>
+    <div class="form-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+// ======= MOBILE SIDEBAR =======
+function toggleSidebar(){
+  const sb=document.getElementById('sidebarEl');
+  const ov=document.getElementById('sidebarOverlay');
+  if(window.innerWidth<=768){
+    sb.classList.toggle('mobile-open');
+    ov.classList.toggle('active');
+  } else {
+    sb.classList.toggle('collapsed');
+  }
+}
+function closeSidebar(){
+  document.getElementById('sidebarEl').classList.remove('mobile-open');
+  document.getElementById('sidebarOverlay').classList.remove('active');
+}
+window.addEventListener('resize',()=>{
+  if(window.innerWidth>768){
+    document.getElementById('sidebarEl').classList.remove('mobile-open');
+    document.getElementById('sidebarOverlay').classList.remove('active');
+  }
+});
+
+// ======= DB =======
+const DB={
+  get(k){try{return JSON.parse(localStorage.getItem('se_'+k))||[];}catch{return[];}},
+  set(k,v){localStorage.setItem('se_'+k,JSON.stringify(v));},
+  obj(k,def={}){try{return JSON.parse(localStorage.getItem('seo_'+k))||def;}catch{return def;}},
+  setObj(k,v){localStorage.setItem('seo_'+k,JSON.stringify(v));},
+  init(){
+    // Recharge les données de démo si elles sont absentes (nouveau navigateur, cache vidé, GitHub Pages, etc.)
+    const hasData = DB.get('etudiants').length > 0;
+    if(hasData) return;
+    DB.setObj('settings',{nom:'Institut Sainte Edwige',adresse:'Ouagadougou, Burkina Faso',email:'contact@sainte-edwige.bf',tel:'+226 25 00 00 00',theme:'light'});
+    // MULTI-ADMIN
+    DB.set('admins',[
+      {id:'admin1',nom:'Directeur Général',pwd:'admin123',role:'super',email:'dg@sainte-edwige.bf'},
+      {id:'admin2',nom:'Responsable Scolarité',pwd:'admin456',role:'scolarite',email:'scolarite@sainte-edwige.bf'},
+    ]);
+    DB.set('filieres',[
+      {id:'FIL-001',nom:'Informatique de Gestion',description:'Formation en informatique appliquée à la gestion',couleur:'#3D5AF1',
+       prix:{L1:120000,L2:130000,L3:140000,M1:200000,M2:210000}},
+      {id:'FIL-002',nom:'Gestion des Entreprises',description:'Gestion et administration des entreprises',couleur:'#0CC883',
+       prix:{L1:100000,L2:110000,L3:120000,M1:180000,M2:190000}},
+      {id:'FIL-003',nom:'Comptabilité & Finance',description:'Comptabilité, finance et audit',couleur:'#8B5CF6',
+       prix:{L1:110000,L2:120000,L3:130000,M1:190000,M2:200000}},
+    ]);
+    DB.set('modules',[
+      {id:'MOD-001',filiere_id:'FIL-001',nom:'Algorithmique',coef:3,semestre:'S1',niveau:'L1'},
+      {id:'MOD-002',filiere_id:'FIL-001',nom:'Mathématiques',coef:2,semestre:'S1',niveau:'L1'},
+      {id:'MOD-003',filiere_id:'FIL-001',nom:'Bases de données',coef:3,semestre:'S2',niveau:'L1'},
+      {id:'MOD-004',filiere_id:'FIL-001',nom:'Réseaux',coef:2,semestre:'S2',niveau:'L1'},
+      {id:'MOD-005',filiere_id:'FIL-001',nom:'Développement Web',coef:3,semestre:'S1',niveau:'L2'},
+      {id:'MOD-006',filiere_id:'FIL-001',nom:"Système d'Exploitation",coef:2,semestre:'S1',niveau:'L2'},
+      {id:'MOD-007',filiere_id:'FIL-001',nom:'Génie Logiciel',coef:3,semestre:'S2',niveau:'L2'},
+      {id:'MOD-008',filiere_id:'FIL-002',nom:'Introduction à la Gestion',coef:3,semestre:'S1',niveau:'L1'},
+      {id:'MOD-009',filiere_id:'FIL-002',nom:'Comptabilité Générale',coef:3,semestre:'S1',niveau:'L1'},
+      {id:'MOD-010',filiere_id:'FIL-003',nom:'Audit & Contrôle',coef:4,semestre:'S1',niveau:'L3'},
+    ]);
+    DB.set('classes',[
+      {id:'CL-001',nom:'L1 Informatique',filiere_id:'FIL-001',niveau:'L1',annee:'2025-2026'},
+      {id:'CL-002',nom:'L2 Informatique',filiere_id:'FIL-001',niveau:'L2',annee:'2025-2026'},
+      {id:'CL-003',nom:'L1 Gestion',filiere_id:'FIL-002',niveau:'L1',annee:'2025-2026'},
+    ]);
+    DB.set('professeurs',[
+      {id:'PROF-001',nom:'Sawadogo',prenom:'Moussa',email:'m.sawadogo@sainte-edwige.bf',tel:'70555555',matiere:'Algorithmique',contrat:'Permanent',statut:'Actif',pwd:'prof123'},
+      {id:'PROF-002',nom:'Kaboré',prenom:'Aminata',email:'a.kabore@sainte-edwige.bf',tel:'76666666',matiere:'Comptabilité',contrat:'Vacataire',statut:'Actif',pwd:'prof123'},
+      {id:'PROF-003',nom:'Diarra',prenom:'Fatimata',email:'f.diarra@sainte-edwige.bf',tel:'65777777',matiere:'Mathématiques',contrat:'Permanent',statut:'Actif',pwd:'prof123'},
+    ]);
+    DB.set('etudiants',[
+      {id:'ETU-001',nom:'Koné',prenom:'Oumarou',sexe:'M',email:'kone@etud.bf',tel:'70111111',filiere_id:'FIL-001',niveau:'L2',classe_id:'CL-002',statut:'Actif',pwd:'kone123'},
+      {id:'ETU-002',nom:'Traoré',prenom:'Salif',sexe:'M',email:'traore@etud.bf',tel:'76222222',filiere_id:'FIL-002',niveau:'L1',classe_id:'CL-003',statut:'Actif',pwd:'traore123'},
+      {id:'ETU-003',nom:'Diallo',prenom:'Fatou',sexe:'F',email:'diallo@etud.bf',tel:'65333333',filiere_id:'FIL-001',niveau:'L1',classe_id:'CL-001',statut:'Actif',pwd:'diallo123'},
+    ]);
+    // Notes : vides par défaut — le prof saisit après chaque devoir
+    DB.set('notes',[]);
+    DB.set('presences',[
+      {id:'P1',etu_id:'ETU-001',cours:'Développement Web',date:'2026-05-02',statut:'Présent',prof_id:'PROF-001'},
+      {id:'P2',etu_id:'ETU-001',cours:'Réseaux',date:'2026-04-28',statut:'Absent',prof_id:'PROF-001'},
+    ]);
+    DB.set('paiements',[
+      {id:'PAY-001',etu_id:'ETU-001',montant:65000,type:'Tranche 1',date:'2026-02-15',semestre:'S1',statut:'Validé'},
+      {id:'PAY-002',etu_id:'ETU-001',montant:65000,type:'Tranche 2',date:'2026-05-07',semestre:'S1',statut:'Validé'},
+      {id:'PAY-003',etu_id:'ETU-002',montant:100000,type:'Scolarité S1',date:'2026-01-10',semestre:'S1',statut:'Validé'},
+    ]);
+    DB.set('edt',[]);
+    DB.set('personnel',[{id:'PERS-001',nom:'Ilboudo',prenom:'Kouka',poste:'Secrétaire',dept:'Administration',tel:'70100000',statut:'Actif'}]);
+  }
+};
+
+let CU=null;
+DB.init();
+
+// ======= THEME =======
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  const s=DB.obj('settings',{});s.theme=t;DB.setObj('settings',s);
+}
+(()=>{const s=DB.obj('settings',{theme:'light'});applyTheme(s.theme||'light');})();
+
+// ======= FORMULE =======
+// Note pondérée d'un module = ((N1+N2)/2) * coef
+function notePond(n1,n2,coef){return((parseFloat(n1)+parseFloat(n2))/2)*parseInt(coef);}
+// Moyenne générale = Σ(notes pondérées) / Σ(coefficients)
+function calcMoy(notes){
+  if(!notes.length)return{v:'N/A',n:0};
+  const sumNP=notes.reduce((s,n)=>s+notePond(n.n1,n.n2,n.coef),0);
+  const sumC=notes.reduce((s,n)=>s+parseInt(n.coef),0);
+  const m=sumC>0?(sumNP/sumC):0;
+  return{v:m.toFixed(2),n:m};
+}
+function moyMod(n1,n2){return((parseFloat(n1)+parseFloat(n2))/2);}
+function gc(n){const v=parseFloat(n);return v>=14?'bg-green':v>=10?'bg-orange':'bg-red';}
+function gColor(n){const v=parseFloat(n);return v>=14?'var(--green)':v>=10?'var(--orange)':'var(--red)';}
+function ini(a,b){return((a||'?')[0]+(b||'?')[0]).toUpperCase();}
+function abg(id){const c=['#3D5AF1','#0CC883','#FF8B3D','#8B5CF6','#F03D3D','#06B6D4','#D4A017'];return c[id.charCodeAt(id.length-1)%c.length];}
+function genId(p){return p+'-'+Date.now().toString().slice(-6);}
+function getFil(id){const f=DB.get('filieres').find(f=>f.id===id);return f?f.nom:'—';}
+function getNvs(){return['L1','L2','L3','M1','M2'];}
+function getNvL(nv){return{L1:'Licence 1',L2:'Licence 2',L3:'Licence 3',M1:'Master 1',M2:'Master 2'}[nv]||nv;}
+function getSems(){return['S1','S2'];}
+function getPrix(fil_id,nv){
+  const f=DB.get('filieres').find(f=>f.id===fil_id);if(!f)return 150000;
+  const k=nv.replace('Licence ','L').replace('Master ','M');
+  return f.prix[k]||f.prix[nv]||150000;
+}
+
+function expCSV(data,fname){
+  if(!data.length){toast('Aucune donnée','error');return;}
+  const h=Object.keys(data[0]);
+  const csv=[h.join(','),...data.map(r=>h.map(k=>`"${(r[k]||'').toString().replace(/"/g,'""')}"`).join(','))].join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download=fname;a.click();
+  toast('Export CSV réussi !');
+}
+
+function toast(msg,type='success'){
+  const c=document.getElementById('toastC');const d=document.createElement('div');
+  d.className=`toast-item ${type}`;d.innerHTML=(type==='success'?'✅':type==='error'?'❌':'ℹ️')+' '+msg;
+  c.appendChild(d);setTimeout(()=>d.remove(),3200);
+}
+
+function openModal(title,body,actions){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalBody').innerHTML=body;
+  document.getElementById('modalActions').innerHTML=actions||'';
+  document.getElementById('mainModal').classList.add('open');
+}
+function closeModal(){document.getElementById('mainModal').classList.remove('open');}
+document.getElementById('mainModal').addEventListener('click',e=>{if(e.target.id==='mainModal')closeModal();});
+
+// ======= LOGIN =======
+function setRole(r,el){
+  document.querySelectorAll('.role-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');
+  const h={admin:['admin1','admin123'],prof:['PROF-001','prof123'],etudiant:['ETU-001','kone123']};
+  document.getElementById('loginId').value=h[r][0];
+  document.getElementById('loginPwd').value=h[r][1];
+  document.getElementById('loginLabel').textContent=r==='etudiant'?'N° Étudiant':r==='prof'?'N° Professeur':'Identifiant Admin';
+}
+
+function doLogin(){
+  const id=document.getElementById('loginId').value.trim();
+  const pwd=document.getElementById('loginPwd').value.trim();
+  // Check admins
+  const adminList=DB.get('admins');
+  const adm=adminList.find(a=>a.id===id&&a.pwd===pwd);
+  if(adm){CU={...adm,role:'admin',name:adm.nom,initials:adm.id.toUpperCase().slice(0,2)};}
+  else{
+    const prof=DB.get('professeurs').find(p=>p.id===id&&p.pwd===pwd);
+    if(prof){CU={...prof,role:'prof',name:prof.prenom+' '+prof.nom,initials:ini(prof.nom,prof.prenom)};}
+    else{
+      const etu=DB.get('etudiants').find(e=>e.id===id&&e.pwd===pwd);
+      if(!etu){toast('Identifiant ou mot de passe incorrect','error');return;}
+      CU={...etu,role:'etudiant',name:etu.prenom+' '+etu.nom,initials:ini(etu.nom,etu.prenom)};
+    }
+  }
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('appPage').style.display='block';
+  initApp();
+}
+function doLogout(){CU=null;document.getElementById('loginPage').style.display='flex';document.getElementById('appPage').style.display='none';}
+
+// ======= INIT APP =======
+function initApp(){
+  document.getElementById('userAvatar').textContent=CU.initials||CU.id.slice(0,2).toUpperCase();
+  document.getElementById('userName').textContent=CU.name;
+  if(CU.role==='admin'){
+    document.getElementById('userRoleLabel').textContent=CU.role_label||'Administrateur';
+    document.getElementById('sidebarRole').textContent='Administration';
+    document.getElementById('searchBox').style.display='flex';
+    buildNav([
+      {s:'Principal'},{id:'dashboard',i:'📊',l:'Tableau de bord'},
+      {s:'Académique'},{id:'filieres',i:'🏫',l:'Filières & Modules'},{id:'classes',i:'📋',l:'Classes'},{id:'etudiants',i:'🎓',l:'Étudiants'},{id:'professeurs',i:'👨‍🏫',l:'Professeurs'},{id:'personnel',i:'👥',l:'Personnel'},
+      {s:'Gestion'},{id:'notes',i:'📝',l:'Notes'},{id:'presences',i:'✅',l:'Présences'},{id:'paiements',i:'💰',l:'Paiements'},
+      {s:'Système'},{id:'parametres',i:'⚙️',l:'Paramètres'},
+    ],'showPage');
+    showPage('dashboard');
+  } else if(CU.role==='prof'){
+    document.getElementById('userRoleLabel').textContent='Prof · '+CU.matiere;
+    document.getElementById('sidebarRole').textContent='Espace Professeur';
+    document.getElementById('searchBox').style.display='none';
+    buildNav([
+      {s:'Mon Espace'},{id:'prof-home',i:'🏠',l:'Tableau de bord'},
+      {s:'Enseignement'},{id:'prof-edt',i:'📅',l:'Emploi du temps'},{id:'prof-notes',i:'📝',l:'Saisir notes'},{id:'prof-abs',i:'✅',l:'Absences'},
+      {s:'Étudiants'},{id:'prof-etu',i:'🎓',l:'Mes étudiants'},
+    ],'showProfPage');
+    showProfPage('prof-home');
+  } else {
+    document.getElementById('userRoleLabel').textContent=getFil(CU.filiere_id);
+    document.getElementById('sidebarRole').textContent='Espace Étudiant';
+    document.getElementById('searchBox').style.display='none';
+    buildNav([
+      {s:'Mon Espace'},{id:'stu-home',i:'🏠',l:'Accueil'},{id:'stu-notes',i:'📝',l:'Mes Notes'},
+      {id:'stu-scol',i:'💰',l:'Ma Scolarité'},{id:'stu-abs',i:'📅',l:'Mes Absences'},{id:'stu-bulletin',i:'📄',l:'Mon Bulletin'},
+    ],'showStuPage');
+    showStuPage('stu-home');
+  }
+}
+
+function buildNav(items,fn){
+  document.getElementById('sidebarNav').innerHTML=items.map(p=>{
+    if(p.s)return`<div class="nav-section">${p.s}</div>`;
+    return`<div class="nav-item" id="nav-${p.id}" onclick="${fn}('${p.id}');closeSidebar()">${p.i} ${p.l}${p.badge?`<span class="nav-badge">${p.badge}</span>`:''}</div>`;
+  }).join('');
+}
+function setActive(id){document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));const el=document.getElementById('nav-'+id);if(el)el.classList.add('active');}
+
+const titles={dashboard:'Tableau de bord',filieres:'Filières & Modules',classes:'Classes',etudiants:'Étudiants',professeurs:'Professeurs',personnel:'Personnel',notes:'Notes',presences:'Présences',paiements:'Paiements',parametres:'Paramètres','prof-home':'Tableau de bord','prof-edt':'Emploi du temps','prof-notes':'Saisir les notes','prof-abs':'Absences','prof-etu':'Mes étudiants','stu-home':'Mon espace','stu-notes':'Mes notes','stu-scol':'Ma scolarité','stu-abs':'Mes absences','stu-bulletin':'Mon bulletin'};
+
+function showPage(id){setActive(id);document.getElementById('pageTitle').textContent=titles[id]||id;const pages={dashboard:pgDash,filieres:pgFil,classes:pgClasses,etudiants:pgEtu,professeurs:pgProfs,personnel:pgPerso,notes:pgNotes,presences:pgPres,paiements:pgPay,parametres:pgParams};const c=document.getElementById('appContent');if(pages[id])c.innerHTML=pages[id]();}
+function showProfPage(id){setActive(id);document.getElementById('pageTitle').textContent=titles[id]||id;const pages={'prof-home':pgProfHome,'prof-edt':pgProfEdt,'prof-notes':pgProfNotes,'prof-abs':pgProfAbs,'prof-etu':pgProfEtu};const c=document.getElementById('appContent');if(pages[id])c.innerHTML=pages[id]();}
+function showStuPage(id){setActive(id);document.getElementById('pageTitle').textContent=titles[id]||id;const pages={'stu-home':pgStuHome,'stu-notes':pgStuNotes,'stu-scol':pgStuScol,'stu-abs':pgStuAbs,'stu-bulletin':pgStuBulletin};const c=document.getElementById('appContent');if(pages[id])c.innerHTML=pages[id]();}
+
+function doSearch(q){
+  if(!q)return;
+  const etu=DB.get('etudiants').filter(e=>(e.nom+e.prenom+e.id+getFil(e.filiere_id)).toLowerCase().includes(q.toLowerCase()));
+  const prof=DB.get('professeurs').filter(p=>(p.nom+p.prenom+p.matiere+p.id).toLowerCase().includes(q.toLowerCase()));
+  document.getElementById('appContent').innerHTML=`<div class="panel"><div class="panel-head"><div class="panel-title">🔍 "${q}" — ${etu.length+prof.length} résultat(s)</div></div>${etu.length?`<p style="font-size:0.78rem;font-weight:600;color:var(--primary);margin-bottom:8px">🎓 Étudiants</p><div class="tw">${tEtu(etu)}</div>`:''}${prof.length?`<p style="font-size:0.78rem;font-weight:600;color:var(--teal);margin:12px 0 8px">👨‍🏫 Professeurs</p><div class="tw">${tProf(prof)}</div>`:''}${!etu.length&&!prof.length?'<p style="color:var(--muted);text-align:center;padding:20px">Aucun résultat</p>':''}</div>`;
+}
+
+// ======= DASHBOARD =======
+function pgDash(){
+  const etu=DB.get('etudiants'),fils=DB.get('filieres'),cls=DB.get('classes');
+  const pay=DB.get('paiements').filter(p=>p.statut==='Validé');
+  const totalP=pay.reduce((s,p)=>s+p.montant,0);
+  const totalS=etu.reduce((s,e)=>s+getPrix(e.filiere_id,e.niveau),0);
+  const impaye=Math.max(0,totalS-totalP);
+  const pct=totalS>0?Math.round(totalP/totalS*100):0;
+  return`<div class="stats-grid" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Filières</div><div class="stat-icon si-purple">🏫</div></div><div class="stat-value">${fils.length}</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Étudiants</div><div class="stat-icon si-blue">🎓</div></div><div class="stat-value">${etu.length}</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Classes</div><div class="stat-icon si-teal">📋</div></div><div class="stat-value">${cls.length}</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Total payé</div><div class="stat-icon si-green">💰</div></div><div class="stat-value" style="font-size:1.3rem">${(totalP/1000).toFixed(0)}K</div><div class="stat-change up">FCFA</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Impayé</div><div class="stat-icon si-red">⚠️</div></div><div class="stat-value" style="font-size:1.3rem">${(impaye/1000).toFixed(0)}K</div><div class="stat-change down">FCFA</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr;gap:14px">
+    <div class="panel">
+      <div class="panel-head"><div class="panel-title">💰 Budget scolarité</div><span class="badge bg-green">${pct}% collecté</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:0.76rem;margin-bottom:4px">
+        <span style="color:var(--green);font-weight:600">✅ ${totalP.toLocaleString()} FCFA</span>
+        <span style="color:var(--red);font-weight:600">❌ ${impaye.toLocaleString()} FCFA</span>
+      </div>
+      <div class="bbar"><div class="bfill" style="width:${pct}%;background:linear-gradient(90deg,var(--green),#34D399)"></div></div>
+      <div style="font-size:0.7rem;color:var(--muted);margin-bottom:14px">Total attendu : ${totalS.toLocaleString()} FCFA</div>
+      <div class="tw"><table><thead><tr><th>Étudiant</th><th>Filière</th><th>Niv.</th><th>Dû</th><th>Payé</th><th>Reste</th><th>État</th></tr></thead><tbody>
+      ${etu.map(e=>{const p=pay.filter(x=>x.etu_id===e.id).reduce((s,x)=>s+x.montant,0);const t=getPrix(e.filiere_id,e.niveau);const r=Math.max(0,t-p);return`<tr><td><div class="av"><div class="ava" style="background:${abg(e.id)}">${ini(e.nom,e.prenom)}</div>${e.prenom} ${e.nom}</div></td><td style="font-size:0.72rem">${getFil(e.filiere_id)}</td><td><span class="badge bg-blue">${e.niveau}</span></td><td>${t.toLocaleString()}</td><td style="color:var(--green);font-weight:600">${p.toLocaleString()}</td><td style="color:${r>0?'var(--red)':'var(--green)'};font-weight:600">${r.toLocaleString()}</td><td><span class="badge ${r===0?'bg-green':'bg-red'}">${r===0?'À jour':'Retard'}</span></td></tr>`;}).join('')}
+      </tbody></table></div>
+    </div>
+  </div>`;
+}
+
+// ======= FILIÈRES =======
+function pgFil(){
+  const fils=DB.get('filieres'),mods=DB.get('modules'),etu=DB.get('etudiants');
+  return`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+    <span style="color:var(--muted);font-size:0.81rem">${fils.length} filière(s)</span>
+    <button class="btn btn-primary btn-sm" onclick="mFil()">➕ Nouvelle filière</button>
+  </div>
+  ${fils.map(f=>{
+    const fm=mods.filter(m=>m.filiere_id===f.id);const nb=etu.filter(e=>e.filiere_id===f.id).length;
+    return`<div class="fil-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+        <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><div style="width:12px;height:12px;border-radius:50%;background:${f.couleur};flex-shrink:0"></div><div style="font-weight:700;font-size:0.93rem">${f.nom}</div></div>
+        <div style="font-size:0.77rem;color:var(--muted)">${f.description||''}</div>
+        <span class="badge bg-blue" style="margin-top:5px">${nb} étudiant(s)</span></div>
+        <div style="display:flex;gap:5px;flex-shrink:0"><button class="btn btn-outline btn-xs" onclick="mFil(DB.get('filieres').find(x=>x.id==='${f.id}'))">✏️</button><button class="btn btn-danger btn-xs" onclick="delFil('${f.id}')">🗑</button></div>
+      </div>
+      <div style="font-size:0.74rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px">💰 Scolarité par niveau</div>
+      <div class="fc-prix">${getNvs().map(nv=>`<div class="fc-prix-item"><div class="fc-prix-label">${getNvL(nv)}</div><div class="fc-prix-val">${(f.prix[nv]||0).toLocaleString()} FCFA</div></div>`).join('')}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-top:8px;border-top:1px solid var(--border);flex-wrap:wrap;gap:6px">
+        <div style="font-size:0.74rem;font-weight:600;color:var(--muted);text-transform:uppercase">📚 Modules (${fm.length})</div>
+        <button class="btn btn-outline btn-xs" onclick="mMod('${f.id}')">➕ Module</button>
+      </div>
+      ${fm.length?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:7px">
+        ${fm.map(m=>`<div class="mod-card"><div class="mc-head"><div style="font-size:0.83rem;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis">${m.nom}</div><div style="display:flex;gap:3px;flex-shrink:0"><button class="btn btn-outline btn-xs" onclick="mMod('${f.id}',DB.get('modules').find(x=>x.id==='${m.id}'))">✏️</button><button class="btn btn-danger btn-xs" onclick="delMod('${m.id}')">🗑</button></div></div><div><span class="badge bg-blue" style="margin-right:3px">${m.niveau}</span><span class="badge bg-purple" style="margin-right:3px">${m.semestre}</span><span class="badge bg-orange">Coef ${m.coef}</span></div></div>`).join('')}
+      </div>`:`<p style="font-size:0.79rem;color:var(--muted);text-align:center;padding:10px;background:var(--bg);border-radius:8px">Aucun module.</p>`}
+    </div>`;}).join('')}`;
+}
+
+function mFil(d={}){
+  openModal(d&&d.id?'✏️ Modifier filière':'🏫 Nouvelle filière',`
+  <div style="display:flex;flex-direction:column;gap:11px">
+    <div><label>Nom</label><input id="fN" type="text" value="${d&&d.nom||''}" placeholder="Ex: Informatique de Gestion"></div>
+    <div><label>Description</label><textarea id="fD" placeholder="Description...">${d&&d.description||''}</textarea></div>
+    <div><label>Couleur d'identification</label><input id="fC" type="color" value="${d&&d.couleur||'#3D5AF1'}" style="height:40px;cursor:pointer"></div>
+    <div style="font-size:0.74rem;font-weight:600;color:var(--muted);text-transform:uppercase;padding-top:8px;border-top:1px solid var(--border)">💰 Prix par niveau (FCFA)</div>
+    <div class="form-grid">${getNvs().map(nv=>`<div class="fg"><label>${getNvL(nv)}</label><input id="fp_${nv}" type="number" value="${d&&d.prix&&d.prix[nv]||150000}"></div>`).join('')}</div>
+  </div>`,
+  `<button class="btn btn-primary" onclick="saveFil('${d&&d.id||''}')">✅ Enregistrer</button><button class="btn btn-outline" onclick="closeModal()">Annuler</button>`);
+}
+function saveFil(eid){
+  const nom=document.getElementById('fN').value.trim();if(!nom){toast('Nom requis','error');return;}
+  const prix={};getNvs().forEach(nv=>{const el=document.getElementById('fp_'+nv);prix[nv]=el?parseInt(el.value)||0:0;});
+  const arr=DB.get('filieres');
+  const obj={id:eid||genId('FIL'),nom,description:document.getElementById('fD').value,couleur:document.getElementById('fC').value,prix};
+  if(eid){const i=arr.findIndex(f=>f.id===eid);if(i>=0)arr[i]=obj;}else arr.push(obj);
+  DB.set('filieres',arr);closeModal();toast(eid?'Modifiée !':'Filière créée !');showPage('filieres');
+}
+function delFil(id){if(!confirm('Supprimer cette filière et ses modules ?'))return;DB.set('filieres',DB.get('filieres').filter(f=>f.id!==id));DB.set('modules',DB.get('modules').filter(m=>m.filiere_id!==id));toast('Supprimée');showPage('filieres');}
+
+function mMod(fid,d={}){
+  openModal(d&&d.id?'✏️ Modifier module':'📚 Nouveau module',`
+  <div class="form-grid">
+    <div class="fg full"><label>Nom du module</label><input id="mN" type="text" value="${d&&d.nom||''}" placeholder="Ex: Algorithmique"></div>
+    <div class="fg"><label>Niveau</label><select id="mNv">${getNvs().map(nv=>`<option value="${nv}" ${d&&d.niveau===nv?'selected':''}>${getNvL(nv)}</option>`).join('')}</select></div>
+    <div class="fg"><label>Semestre</label><select id="mSem">${getSems().map(s=>`<option ${d&&d.semestre===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="fg full"><label>Coefficient</label><input id="mCoef" type="number" min="1" max="10" value="${d&&d.coef||1}"></div>
+  </div>`,
+  `<button class="btn btn-primary" onclick="saveMod('${fid}','${d&&d.id||''}')">✅ Enregistrer</button><button class="btn btn-outline" onclick="closeModal()">Annuler</button>`);
+}
+function saveMod(fid,eid){
+  const nom=document.getElementById('mN').value.trim();if(!nom){toast('Nom requis','error');return;}
+  const arr=DB.get('modules');
+  const obj={id:eid||genId('MOD'),filiere_id:fid,nom,niveau:document.getElementById('mNv').value,semestre:document.getElementById('mSem').value,coef:parseInt(document.getElementById('mCoef').value)||1};
+  if(eid){const i=arr.findIndex(m=>m.id===eid);if(i>=0)arr[i]=obj;}else arr.push(obj);
+  DB.set('modules',arr);closeModal();toast(eid?'Modifié !':'Module ajouté !');showPage('filieres');
+}
+function delMod(id){if(!confirm('Supprimer ?'))return;DB.set('modules',DB.get('modules').filter(m=>m.id!==id));toast('Supprimé');showPage('filieres');}
+
+// ======= CLASSES =======
+function pgClasses(){
+  const cls=DB.get('classes'),etu=DB.get('etudiants'),fils=DB.get('filieres');
+  return`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+    <span style="color:var(--muted);font-size:0.81rem">${cls.length} classe(s)</span>
+    <button class="btn btn-primary btn-sm" onclick="mCl()">➕ Nouvelle classe</button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
+  ${cls.map(cl=>{
+    const m=etu.filter(e=>e.classe_id===cl.id);const fi=fils.find(f=>f.id===cl.filiere_id);
+    return`<div class="panel" style="margin-bottom:0">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+        <div><div style="font-weight:700;font-size:0.92rem">${cl.nom}</div><div style="font-size:0.71rem;color:var(--muted)">${fi?fi.nom:'—'} · ${cl.annee}</div></div>
+        <span class="badge bg-blue">${m.length}</span>
+      </div>
+      <div style="font-size:0.74rem;color:var(--muted);margin-bottom:8px">Scolarité : <strong style="color:var(--primary)">${getPrix(cl.filiere_id,cl.niveau).toLocaleString()} FCFA</strong></div>
+      ${m.slice(0,3).map(e=>`<div style="display:flex;align-items:center;gap:7px;padding:3px 0;font-size:0.79rem"><div class="ava" style="background:${abg(e.id)};width:22px;height:22px;font-size:0.61rem">${ini(e.nom,e.prenom)}</div>${e.prenom} ${e.nom}</div>`).join('')}
+      ${m.length>3?`<div style="font-size:0.71rem;color:var(--muted)">+${m.length-3} autres</div>`:''}
+      <div style="display:flex;gap:5px;margin-top:10px">
+        <button class="btn btn-outline btn-xs" onclick="mCl(DB.get('classes').find(c=>c.id==='${cl.id}'))">✏️</button>
+        <button class="btn btn-danger btn-xs" onclick="delCl('${cl.id}')">🗑</button>
+      </div>
+    </div>`;}).join('')}
+  </div>`;
+}
+function mCl(d={}){
+  const fils=DB.get('filieres');
+  openModal(d&&d.id?'✏️ Modifier classe':'📋 Nouvelle classe',`
+  <div style="display:flex;flex-direction:column;gap:11px">
+    <div><label>Nom</label><input id="clN" type="text" value="${d&&d.nom||''}" placeholder="Ex: L2 Informatique"></div>
+    <div><label>Filière</label><select id="clF"><option value="">-- Choisir --</option>${fils.map(f=>`<option value="${f.id}" ${d&&d.filiere_id===f.id?'selected':''}>${f.nom}</option>`).join('')}</select></div>
+    <div><label>Niveau</label><select id="clNv">${getNvs().map(nv=>`<option value="${nv}" ${d&&d.niveau===nv?'selected':''}>${getNvL(nv)}</option>`).join('')}</select></div>
+    <div><label>Année académique</label><input id="clA" type="text" value="${d&&d.annee||'2025-2026'}"></div>
+  </div>`,
+  `<button class="btn btn-primary" onclick="saveCl('${d&&d.id||''}')">✅ Enregistrer</button><button class="btn btn-outline" onclick="closeModal()">Annuler</button>`);
+}
+function saveCl(eid){
+  const nom=document.getElementById('clN').value.trim();if(!nom){toast('Nom requis','error');return;}
+  const arr=DB.get('classes');
+  const obj={id:eid||genId('CL'),nom,filiere_id:document.getElementById('clF').value,niveau:document.getElementById('clNv').value,annee:document.getElementById('clA').value};
+  if(eid){const i=arr.findIndex(c=>c.id===eid);if(i>=0)arr[i]=obj;}else arr.push(obj);
+  DB.set('classes',arr);closeModal();toast(eid?'Modifiée !':'Créée !');showPage('classes');
+}
+function delCl(id){if(!confirm('Supprimer ?'))return;DB.set('classes',DB.get('classes').filter(c=>c.id!==id));toast('Supprimée');showPage('classes');}
+
+// ======= ÉTUDIANTS =======
+function tEtu(liste){
+  if(!liste.length)return'<p style="color:var(--muted);padding:16px;text-align:center">Aucun étudiant</p>';
+  const cls=DB.get('classes');
+  return`<table><thead><tr><th>Étudiant</th><th>Filière</th><th>Niv.</th><th>Classe</th><th>Code</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+  ${liste.map(e=>{const cl=cls.find(c=>c.id===e.classe_id);return`<tr>
+    <td><div class="av"><div class="ava" style="background:${abg(e.id)}">${ini(e.nom,e.prenom)}</div><div>${e.prenom} ${e.nom}<br><small style="color:var(--muted)">${e.id}</small></div></div></td>
+    <td style="font-size:0.72rem">${getFil(e.filiere_id)}</td>
+    <td><span class="badge bg-blue">${e.niveau}</span></td>
+    <td style="font-size:0.72rem">${cl?cl.nom:'—'}</td>
+    <td><code style="background:var(--bg);padding:2px 7px;border-radius:4px;font-size:0.69rem;border:1px solid var(--border)">${e.id}/${e.pwd}</code></td>
+    <td><span class="badge ${e.statut==='Actif'?'bg-green':'bg-orange'}">${e.statut}</span></td>
+    <td style="display:flex;gap:4px">
+      <button class="btn btn-outline btn-xs" onclick="voirEtu('${e.id}')">👁</button>
+      <button class="btn btn-outline btn-xs" onclick="mEtu(DB.get('etudiants').find(x=>x.id==='${e.id}'))">✏️</button>
+      <button class="btn btn-danger btn-xs" onclick="delEtu('${e.id}')">🗑</button>
+    </td>
+  </tr>`;}).join('')}</tbody></table>`;
+}
+function pgEtu(){
+  const etu=DB.get('etudiants'),cls=DB.get('classes');
+  return`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+    <span style="color:var(--muted);font-size:0.81rem">${etu.length} étudiant(s)</span>
+    <div style="display:flex;gap:7px">
+      <button class="btn btn-outline btn-sm" onclick="expCSV(DB.get('etudiants').map(e=>{const{pwd,...r}=e;return r;}),'etudiants.csv')">📥 CSV</button>
+      <button class="btn btn-primary btn-sm" onclick="mEtu()">➕ Ajouter</button>
+    </div>
+  </div>
+  <div class="tab-bar" id="etuTabs">
+    <button class="tab-btn active" onclick="filterEtu('all',this)">Tous (${etu.length})</button>
+    ${cls.map(cl=>{const nb=etu.filter(e=>e.classe_id===cl.id).length;return`<button class="tab-btn" onclick="filterEtu('${cl.id}',this)">${cl.nom} (${nb})</button>`;}).join('')}
+  </div>
+  <div class="panel"><div class="tw" id="etuTbl">${tEtu(etu)}</div></div>`;
+}
+function filterEtu(cid,el){document.querySelectorAll('#etuTabs .tab-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');const etu=DB.get('etudiants');document.getElementById('etuTbl').innerHTML=tEtu(cid==='all'?etu:etu.filter(e=>e.classe_id===cid));}
+function mEtu(d={}){
+  const fils=DB.get('filieres'),cls=DB.get('classes');
+  const isNew=!(d&&d.id);
+  openModal(d&&d.id?'✏️ Modifier étudiant':'➕ Nouvel étudiant',`
+  <div class="form-grid">
+    <div class="fg"><label>Nom</label><input id="eN" type="text" value="${d&&d.nom||''}"></div>
+    <div class="fg"><label>Prénom</label><input id="eP" type="text" value="${d&&d.prenom||''}"></div>
+    <div class="fg"><label>Email</label><input id="eE" type="email" value="${d&&d.email||''}"></div>
+    <div class="fg"><label>Téléphone</label><input id="eTl" type="text" value="${d&&d.tel||''}"></div>
+    <div class="fg"><label>Sexe</label><select id="eSx"><option value="M" ${d&&d.sexe==='M'?'selected':''}>Masculin</option><option value="F" ${d&&d.sexe==='F'?'selected':''}>Féminin</option></select></div>
+    <div class="fg"><label>Niveau</label><select id="eNv">${getNvs().map(nv=>`<option value="${nv}" ${d&&d.niveau===nv?'selected':''}>${getNvL(nv)}</option>`).join('')}</select></div>
+    <div class="fg full"><label>Filière</label><select id="eFi" onchange="updateScol()"><option value="">-- Choisir --</option>${fils.map(f=>`<option value="${f.id}" ${d&&d.filiere_id===f.id?'selected':''}>${f.nom}</option>`).join('')}</select></div>
+    <div class="fg full"><label>Classe</label><select id="eCl"><option value="">-- Choisir --</option>${cls.map(c=>`<option value="${c.id}" ${d&&d.classe_id===c.id?'selected':''}>${c.nom}</option>`).join('')}</select></div>
+    <div class="fg"><label>Statut</label><select id="eSt"><option ${d&&d.statut==='Actif'?'selected':''}>Actif</option><option ${d&&d.statut==='Inactif'?'selected':''}>Inactif</option></select></div>
+    <div class="fg"><label>Mot de passe</label><input id="ePw" type="text" value="${d&&d.pwd||'1234'}"></div>
+    ${isNew?`
+    <div class="fg full" style="margin-top:4px">
+      <div style="background:var(--primary-light);border:1px solid #C7D0F8;border-radius:10px;padding:13px">
+        <div style="font-size:0.78rem;font-weight:700;color:var(--primary);margin-bottom:10px">💰 Paiement à l'inscription</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div><label>Montant versé (FCFA)</label><input id="ePay" type="number" min="0" placeholder="Ex: 50000" value="0"></div>
+          <div><label>Type de paiement</label><select id="ePayType"><option value="Inscription">Frais d'inscription</option><option value="Tranche 1">Tranche 1</option><option value="Scolarité complète">Scolarité complète</option><option value="Autre">Autre</option></select></div>
+        </div>
+        <div id="scolInfo" style="margin-top:8px;font-size:0.75rem;color:var(--muted)">Sélectionnez une filière et un niveau pour voir la scolarité due.</div>
+      </div>
+    </div>`:''}
+  </div>`,
+  `<button class="btn btn-primary" onclick="saveEtu('${d&&d.id||''}')">✅ Enregistrer</button><button class="btn btn-outline" onclick="closeModal()">Annuler</button>`);
+  if(isNew) updateScol();
+}
+function updateScol(){
+  const fi=document.getElementById('eFi');const nv=document.getElementById('eNv');const info=document.getElementById('scolInfo');
+  if(!fi||!nv||!info)return;
+  const prix=getPrix(fi.value,nv.value);
+  if(fi.value&&nv.value){
+    info.innerHTML=`Scolarité totale pour <strong>${getNvL(nv.value)}</strong> : <strong style="color:var(--primary)">${prix.toLocaleString()} FCFA</strong>`;
+  }
+}
+function saveEtu(eid){
+  const nom=document.getElementById('eN').value.trim(),prenom=document.getElementById('eP').value.trim();
+  if(!nom||!prenom){toast('Nom et prénom requis','error');return;}
+  const arr=DB.get('etudiants');
+  const newId=eid||'ETU-'+String(arr.length+1).padStart(3,'0');
+  const obj={id:newId,nom,prenom,email:document.getElementById('eE').value,tel:document.getElementById('eTl').value,sexe:document.getElementById('eSx').value,niveau:document.getElementById('eNv').value,filiere_id:document.getElementById('eFi').value,classe_id:document.getElementById('eCl').value,statut:document.getElementById('eSt').value,pwd:document.getElementById('ePw').value||'1234'};
+  if(eid){const i=arr.findIndex(e=>e.id===eid);if(i>=0)arr[i]=obj;}else arr.push(obj);
+  DB.set('etudiants',arr);
+  // Enregistrer le paiement à l'inscription si montant > 0
+  if(!eid){
+    const payEl=document.getElementById('ePay');
+    const payTypeEl=document.getElementById('ePayType');
+    if(payEl&&payTypeEl){
+      const montant=parseInt(payEl.value)||0;
+      if(montant>0){
+        const pays=DB.get('paiements');
+        pays.push({id:genId('PAY'),etu_id:newId,montant,type:payTypeEl.value,date:new Date().toISOString().split('T')[0],semestre:'S1',statut:'Validé'});
+        DB.set('paiements',pays);
+        toast(`Étudiant créé & paiement de ${montant.toLocaleString()} FCFA enregistré ! Code: ${obj.id}/${obj.pwd}`,'info');
+      } else {
+        toast(`Étudiant créé ! Code: ${obj.id}/${obj.pwd}`,'info');
+      }
+    }
+  } else {
+    toast(`Modifié !`,'info');
+  }
+  closeModal();showPage('etudiants');
+}
+function voirEtu(id){
+  const e=DB.get('etudiants').find(x=>x.id===id);if(!e)return;
+  const notes=DB.get('notes').filter(n=>n.etu_id===id);
+  const m=calcMoy(notes);
+  const paye=DB.get('paiements').filter(p=>p.etu_id===id&&p.statut==='Validé').reduce((s,p)=>s+p.montant,0);
+  const tot=getPrix(e.filiere_id,e.niveau);const cl=DB.get('classes').find(c=>c.id===e.classe_id);
+  openModal(`👤 ${e.prenom} ${e.nom}`,`
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+    ${[['N°',e.id],['Filière',getFil(e.filiere_id)],['Niveau',e.niveau],['Classe',cl?cl.nom:'—'],['Scolarité',tot.toLocaleString()+' FCFA'],['Payé',paye.toLocaleString()+' FCFA'],['Reste',Math.max(0,tot-paye).toLocaleString()+' FCFA'],['Moy. gén.',m.v+'/20']].map(([l,v])=>`<div><label>${l}</label><div style="font-size:0.84rem;font-weight:500">${v}</div></div>`).join('')}
+  </div>
+  ${notes.length?`<label style="display:block;margin-bottom:8px">Notes (Formule: ((N1+N2)/2)×Coef)</label>
+  <div class="tw"><table><thead><tr><th>Matière</th><th>Sem.</th><th>N1</th><th>N2</th><th>Moy.Mod</th><th>Pondérée</th></tr></thead><tbody>
+  ${notes.map(n=>{const mM=moyMod(n.n1,n.n2).toFixed(2);const np=notePond(n.n1,n.n2,n.coef).toFixed(2);return`<tr><td>${n.matiere}</td><td>${n.semestre}</td><td>${n.n1}</td><td>${n.n2}</td><td><span class="badge ${gc(mM)}">${mM}/20</span></td><td><strong>${np}</strong></td></tr>`;}).join('')}
+  </tbody></table></div>`:''}`,
+  `<button class="btn btn-outline" onclick="closeModal()">Fermer</button>`);
+}
+function delEtu(id){if(!confirm('Supprimer ?'))return;DB.set('etudiants',DB.get('etudiants').filter(e=>e.id!==id));toast('Supprimé');showPage('etudiants');}
+
+// ======= PROFESSEURS =======
+function tProf(liste){
+  return`<table><thead><tr><th>Professeur</th><th>Matière</th><th>Contrat</th><th>Code</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+  ${liste.map(p=>`<tr>
+    <td><div class="av"><div class="ava" style="background:${abg(p.id)}">${ini(p.nom,p.prenom)}</div>${p.prenom} ${p.nom}<br><small style="color:var(--muted)">${p.id}</small></div></td>
+    <td>${p.matiere}</td><td><span class="badge bg-teal">${p.contrat}</span></td>
+    <td><code style="background:var(--bg);padding:2px 7px;border-radius:4px;font-size:0.69rem;border:1px solid var(--border)">${p.id}/${p.pwd}</code></td>
+    <td><span class="badge ${p.statut==='Actif'?'bg-green':'bg-orange'}">${p.statut}</span></td>
+    <td style="display:flex;gap:4px">
+      <button class="btn btn-outline btn-xs" onclick="mProf(DB.get('professeurs').find(x=>x.id==='${p.id}'))">✏️</button>
+      <button class="btn btn-danger btn-xs" onclick="delProf('${p.id}')">🗑</button>
+    </td>
+  </tr>`).join('')}</tbody></table>`;
+}
+function pgProfs(){const prof=DB.get('professeurs');return`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px"><span style="color:var(--muted);font-size:0.81rem">${prof.length} prof(s)</span><div style="display:flex;gap:7px"><button class="btn btn-outline btn-sm" onclick="expCSV(DB.get('professeurs').map(p=>{const{pwd,...r}=p;return r;}),'professeurs.csv')">📥 CSV</button><button class="btn btn-primary btn-sm" onclick="mProf()">➕ Ajouter</button></div></div><div class="panel"><div class="tw">${tProf(prof)}</div></div>`;}
+function mProf(d={}){openModal(d&&d.id?'✏️ Modifier prof':'👨‍🏫 Nouveau professeur',`<div class="form-grid"><div class="fg"><label>Nom</label><input id="pN" type="text" value="${d&&d.nom||''}"></div><div class="fg"><label>Prénom</label><input id="pP" type="text" value="${d&&d.prenom||''}"></div><div class="fg"><label>Email</label><input id="pE" type="email" value="${d&&d.email||''}"></div><div class="fg"><label>Téléphone</label><input id="pT" type="text" value="${d&&d.tel||''}"></div><div class="fg"><label>Matière</label><input id="pM" type="text" value="${d&&d.matiere||''}"></div><div class="fg"><label>Contrat</label><select id="pC"><option ${d&&d.contrat==='Permanent'?'selected':''}>Permanent</option><option ${d&&d.contrat==='Vacataire'?'selected':''}>Vacataire</option><option ${d&&d.contrat==='Contractuel'?'selected':''}>Contractuel</option></select></div><div class="fg"><label>Statut</label><select id="pS"><option ${d&&d.statut==='Actif'?'selected':''}>Actif</option><option ${d&&d.statut==='Congé'?'selected':''}>Congé</option></select></div><div class="fg"><label>Mot de passe</label><input id="pPw" type="text" value="${d&&d.pwd||'prof123'}"></div></div>`,`<button class="btn btn-primary" onclick="saveProf('${d&&d.id||''}')">✅ Enregistrer</button><button class="btn btn-outline" onclick="closeModal()">Annuler</button>`);}
+function saveProf(eid){const nom=document.getElementById('pN').value.trim(),prenom=document.getElementById('pP').value.trim();if(!nom||!prenom){toast('Requis','error');return;}const arr=DB.get('professeurs');const newId=eid||'PROF-'+String(arr.length+1).padStart(3,'0');const obj={id:newId,nom,prenom,email:document.getElementById('pE').value,tel:document.getElementById('pT').value,matiere:document.getElementById('pM').value,contrat:document.getElementById('pC').value,statut:document.getElementById('pS').value,pwd:document.getElementById('pPw').value||'prof123'};if(eid){const i=arr.findIndex(p=>p.id===eid);if(i>=0)arr[i]=obj;}else arr.push(obj);DB.set('professeurs',arr);closeModal();toast(`${eid?'Modifié':'Créé'}: ${obj.id}/${obj.pwd}`,'info');showPage('professeurs');}
+function delProf(id){if(!confirm('Supprimer ?'))return;DB.set('professeurs',DB.get('professeurs').filter(p=>p.id!==id));toast('Supprimé');showPage('professeurs');}
+
+// ======= PERSONNEL =======
+function pgPerso(){const p=DB.get('personnel');return`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span style="color:var(--muted);font-size:0.81rem">${p.length} membre(s)</span><button class="btn btn-primary btn-sm" onclick="mPerso()">➕ Ajouter</button></div><div class="panel"><div class="tw"><table><thead><tr><th>Nom</th><th>Poste</th><th>Département</th><th>Téléphone</th><th>Statut</th><th>Actions</th></tr></thead><tbody>${p.map(x=>`<tr><td><div class="av"><div class="ava" style="background:${abg(x.id)}">${ini(x.nom,x.prenom)}</div>${x.prenom} ${x.nom}</div></td><td>${x.poste}</td><td>${x.dept}</td><td>${x.tel||'—'}</td><td><span class="badge ${x.statut==='Actif'?'bg-green':'bg-orange'}">${x.statut}</span></td><td style="display:flex;gap:4px"><button class="btn btn-outline btn-xs" onclick="mPerso(DB.get('personnel').find(y=>y.id==='${x.id}'))">✏️</button><button class="btn btn-danger btn-xs" onclick="delPerso('${x.id}')">🗑</button></td></tr>`).join('')}</tbody></table></div></div>`;}
+function mPerso(d={}){openModal(d&&d.id?'✏️ Modifier':'👥 Nouveau membre',`<div class="form-grid"><div class="fg"><label>Nom</label><input id="rN" type="text" value="${d&&d.nom||''}"></div><div class="fg"><label>Prénom</label><input id="rP" type="text" value="${d&&d.prenom||''}"></div><div class="fg"><label>Poste</label><input id="rO" type="text" value="${d&&d.poste||''}"></div><div class="fg"><label>Département</label><select id="rD"><option>Administration</option><option>Finance</option><option>Documentation</option><option>Sécurité</option><option>Informatique</option></select></div><div class="fg"><label>Téléphone</label><input id="rT" type="text" value="${d&&d.tel||''}"></div><div class="fg"><label>Statut</label><select id="rS"><option ${d&&d.statut==='Actif'?'selected':''}>Actif</option><option ${d&&d.statut==='Congé'?'selected':''}>Congé</option></select></div></div>`,`<button class="btn btn-primary" onclick="savePerso('${d&&d.id||''}')">✅</button><button class="btn btn-outline" onclick="closeModal()">Annuler</button>`);}
+function savePerso(eid){const nom=document.getElementById('rN').value.trim(),prenom=document.getElementById('rP').value.trim();if(!nom||!prenom){toast('Requis','error');return;}const arr=DB.get('personnel');const obj={id:eid||genId('PERS'),nom,prenom,poste:document.getElementById('rO').value,dept:document.getElementById('rD').value,tel:document.getElementById('rT').value,statut:document.getElementById('rS').value};if(eid){const i=arr.findIndex(p=>p.id===eid);if(i>=0)arr[i]=obj;}else arr.push(obj);DB.set('personnel',arr);closeModal();toast(eid?'Modifié !':'Ajouté !');showPage('personnel');}
+function delPerso(id){if(!confirm('Supprimer ?'))return;DB.set('personnel',DB.get('personnel').filter(p=>p.id!==id));toast('Supprimé');showPage('personnel');}
+
+// ======= NOTES ADMIN =======
+function pgNotes(){
+  const notes=DB.get('notes'),etu=DB.get('etudiants'),prof=DB.get('professeurs');
+  return`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+    <span style="color:var(--muted);font-size:0.81rem">${notes.length} note(s) — Formule: ((N1+N2)/2) × Coef</span>
+    <div style="display:flex;gap:7px"><button class="btn btn-outline btn-sm" onclick="expCSV(DB.get('notes'),'notes.csv')">📥 CSV</button><button class="btn btn-primary btn-sm" onclick="mNote()">➕ Saisir</button></div>
+  </div>
+  <div class="panel"><div class="tw"><table><thead><tr><th>Étudiant</th><th>Matière</th><th>Sem.</th><th>N1</th><th>N2</th><th>Moy.Mod</th><th>Note Pondérée</th><th>Coef</th><th>Actions</th></tr></thead><tbody>
+  ${notes.map((n,i)=>{
+    const e=etu.find(e=>e.id===n.etu_id);
+    const mM=moyMod(n.n1,n.n2).toFixed(2);const np=notePond(n.n1,n.n2,n.coef).toFixed(2);
+    return`<tr><td><div class="av"><div class="ava" style="background:${e?abg(e.id):'#999'}">${e?ini(e.nom,e.prenom):'??'}</div>${e?e.prenom+' '+e.nom:n.etu_id}</div></td><td>${n.matiere}</td><td><span class="badge ${n.semestre==='S1'?'bg-blue':'bg-purple'}">${n.semestre}</span></td><td>${n.n1}</td><td>${n.n2}</td><td><span class="badge ${gc(mM)}">${mM}/20</span></td><td><strong>${np}</strong></td><td>${n.coef}</td><td style="display:flex;gap:4px"><button class="btn btn-outline btn-xs" onclick="mNote(${i})">✏️</button><button class="btn btn-danger btn-xs" onclick="delNote(${i})">🗑</button></td></tr>`;}).join('')}
+  </tbody></table></div></div>`;
+}
+function mNote(idx=-1){
+  const etu=DB.get('etudiants'),prof=DB.get('professeurs'),mods=DB.get('modules'),notes=DB.get('notes'),d=idx>=0?notes[idx]:{};
+  openModal(idx>=0?'✏️ Modifier note':'📝 Saisir une note',`
+  <div class="form-grid">
+    <div class="fg full"><label>Étudiant</label><select id="nE">${etu.map(e=>`<option value="${e.id}" ${d.etu_id===e.id?'selected':''}>${e.prenom} ${e.nom} (${e.id})</option>`).join('')}</select></div>
+    <div class="fg full"><label>Module (optionnel)</label><select id="nMod" onchange="fillMod()"><option value="">Saisir manuellement</option>${mods.map(m=>`<option value="${m.nom}|${m.coef}|${m.semestre}" ${d.matiere===m.nom?'selected':''}>${m.nom} — ${m.niveau} ${m.semestre} (Coef ${m.coef})</option>`).join('')}</select></div>
+    <div class="fg"><label>Matière</label><input id="nM" type="text" value="${d.matiere||''}"></div>
+    <div class="fg"><label>Semestre</label><select id="nS">${getSems().map(s=>`<option ${d.semestre===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="fg"><label>Note 1 /20</label><input id="nN1" type="number" min="0" max="20" step="0.5" value="${d.n1||''}"></div>
+    <div class="fg"><label>Note 2 /20</label><input id="nN2" type="number" min="0" max="20" step="0.5" value="${d.n2||''}"></div>
+    <div class="fg"><label>Coefficient</label><input id="nC" type="number" min="1" max="10" value="${d.coef||1}"></div>
+    <div class="fg"><label>Professeur</label><select id="nP"><option value="">—</option>${prof.map(p=>`<option value="${p.id}" ${d.prof_id===p.id?'selected':''}>${p.prenom} ${p.nom}</option>`).join('')}</select></div>
+    <div class="fg full"><label>Année</label><input id="nA" type="text" value="${d.annee||'2025-2026'}"></div>
+  </div>`,
+  `<button class="btn btn-primary" onclick="saveNote(${idx})">✅ Enregistrer</button><button class="btn btn-outline" onclick="closeModal()">Annuler</button>`);
+}
+function fillMod(){const v=document.getElementById('nMod').value;if(!v)return;const p=v.split('|');const m=document.getElementById('nM');const c=document.getElementById('nC');const s=document.getElementById('nS');if(m)m.value=p[0];if(c)c.value=p[1];if(s)s.value=p[2];}
+function saveNote(idx){
+  const n1=parseFloat(document.getElementById('nN1').value);const n2=parseFloat(document.getElementById('nN2').value);
+  const coef=parseInt(document.getElementById('nC').value);const mat=document.getElementById('nM').value.trim();
+  if(!mat||isNaN(n1)||n1<0||n1>20||isNaN(n2)||n2<0||n2>20){toast('Données invalides (notes entre 0 et 20)','error');return;}
+  const notes=DB.get('notes');
+  const obj={id:idx>=0?notes[idx].id:genId('N'),etu_id:document.getElementById('nE').value,matiere:mat,semestre:document.getElementById('nS').value,n1,n2,coef,prof_id:document.getElementById('nP').value,annee:document.getElementById('nA').value};
+  if(idx>=0)notes[idx]=obj;else notes.push(obj);
+  DB.set('notes',notes);closeModal();toast(idx>=0?'Modifiée !':'Note ajoutée !');showPage('notes');
+}
+function delNote(i){const n=DB.get('notes');n.splice(i,1);DB.set('notes',n);toast('Supprimée');showPage('notes');}
+
+// ======= PRÉSENCES ADMIN =======
+function pgPres(){
+  const pres=DB.get('presences'),etu=DB.get('etudiants'),cls=DB.get('classes');
+  return`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+    <span style="color:var(--muted);font-size:0.81rem">${pres.length} enregistrement(s)</span>
+    <div style="display:flex;gap:7px"><button class="btn btn-outline btn-sm" onclick="expCSV(DB.get('presences'),'presences.csv')">📥 CSV</button><button class="btn btn-primary btn-sm" onclick="mPres('')">✅ Marquer</button></div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Présents</div><div class="stat-icon si-green">✅</div></div><div class="stat-value">${pres.filter(p=>p.statut==='Présent').length}</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Absents</div><div class="stat-icon si-red">❌</div></div><div class="stat-value">${pres.filter(p=>p.statut==='Absent').length}</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Retards</div><div class="stat-icon si-orange">⏰</div></div><div class="stat-value">${pres.filter(p=>p.statut==='Retard').length}</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Total</div><div class="stat-icon si-blue">📋</div></div><div class="stat-value">${pres.length}</div></div>
+  </div>
+  <div class="panel"><div class="tw"><table><thead><tr><th>Étudiant</th><th>Cours</th><th>Date</th><th>Statut</th><th>Action</th></tr></thead><tbody>
+  ${pres.map((p,i)=>{const e=etu.find(e=>e.id===p.etu_id);return`<tr><td>${e?e.prenom+' '+e.nom:p.etu_id}</td><td>${p.cours}</td><td>${p.date}</td><td><span class="badge ${p.statut==='Présent'?'bg-green':p.statut==='Retard'?'bg-orange':'bg-red'}">${p.statut}</span></td><td><button class="btn btn-danger btn-xs" onclick="delPres(${i})">🗑</button></td></tr>`;}).join('')}
+  </tbody></table></div></div>`;
+}
+function mPres(profId){
+  const etu=DB.get('etudiants'),cls=DB.get('classes'),today=new Date().toISOString().split('T')[0];
+  openModal('✅ Marquer les présences',`
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+    <div><label>Cours / Module</label><input id="prC" type="text" placeholder="Ex: Algorithmique"></div>
+    <div><label>Date</label><input id="prD" type="date" value="${today}"></div>
+    <div class="fg full"><label>Filtrer par classe</label><select id="prCl" onchange="filterPresEtu()"><option value="all">Toutes les classes</option>${cls.map(c=>`<option value="${c.id}">${c.nom}</option>`).join('')}</select></div>
+  </div>
+  <div id="prList" style="max-height:260px;overflow-y:auto">
+  ${etu.map(e=>`<div class="pres-row" id="prow_${e.id}">
+    <div class="av"><div class="ava" style="background:${abg(e.id)};width:24px;height:24px;font-size:0.61rem">${ini(e.nom,e.prenom)}</div>${e.prenom} ${e.nom}</div>
+    <div class="pres-btns">
+      <button class="pres-btn present" id="pp_${e.id}" onclick="setPres('${e.id}','Présent')">✅</button>
+      <button class="pres-btn" id="pa_${e.id}" onclick="setPres('${e.id}','Absent')">❌</button>
+      <button class="pres-btn" id="pt_${e.id}" onclick="setPres('${e.id}','Retard')">⏰</button>
+    </div>
+  </div>`).join('')}
+  </div>`,
+  `<button class="btn btn-primary" onclick="savePres('${profId||''}')">💾 Enregistrer</button><button class="btn btn-outline" onclick="closeModal()">Annuler</button>`);
+  window._ps={};etu.forEach(e=>{window._ps[e.id]='Présent';});
+}
+function filterPresEtu(){const cid=document.getElementById('prCl').value;DB.get('etudiants').forEach(e=>{const r=document.getElementById('prow_'+e.id);if(r)r.style.display=(cid==='all'||e.classe_id===cid)?'flex':'none';});}
+function setPres(id,s){window._ps[id]=s;document.getElementById('pp_'+id).className='pres-btn'+(s==='Présent'?' present':'');document.getElementById('pa_'+id).className='pres-btn'+(s==='Absent'?' absent':'');document.getElementById('pt_'+id).className='pres-btn'+(s==='Retard'?' retard':'');}
+function savePres(pid){
+  const cours=document.getElementById('prC').value.trim();const date=document.getElementById('prD').value;
+  if(!cours){toast('Entrez le cours','error');return;}
+  const pres=DB.get('presences');
+  Object.entries(window._ps).forEach(([id,statut])=>{
+    const row=document.getElementById('prow_'+id);if(!row||row.style.display==='none')return;
+    pres.push({id:genId('P'),etu_id:id,cours,date,statut,prof_id:pid});
+  });
+  DB.set('presences',pres);closeModal();toast('Présences enregistrées !');
+  if(CU.role==='admin')showPage('presences');else showProfPage('prof-abs');
+}
+function delPres(i){const p=DB.get('presences');p.splice(i,1);DB.set('presences',p);toast('Supprimé');showPage('presences');}
+
+// ======= PAIEMENTS ADMIN =======
+function pgPay(){
+  const pay=DB.get('paiements'),etu=DB.get('etudiants'),tot=pay.filter(p=>p.statut==='Validé').reduce((s,p)=>s+p.montant,0);
+  return`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+    <span style="color:var(--muted);font-size:0.81rem">${pay.length} paiement(s)</span>
+    <div style="display:flex;gap:7px"><button class="btn btn-outline btn-sm" onclick="expCSV(DB.get('paiements'),'paiements.csv')">📥 CSV</button><button class="btn btn-primary btn-sm" onclick="mPay()">➕ Nouveau</button></div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Total encaissé</div><div class="stat-icon si-green">💰</div></div><div class="stat-value" style="font-size:1.3rem">${(tot/1000).toFixed(0)}K</div><div class="stat-change up">FCFA</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Transactions</div><div class="stat-icon si-blue">📋</div></div><div class="stat-value">${pay.length}</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Validés</div><div class="stat-icon si-green">✅</div></div><div class="stat-value">${pay.filter(p=>p.statut==='Validé').length}</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">En attente</div><div class="stat-icon si-orange">⏳</div></div><div class="stat-value">${pay.filter(p=>p.statut==='En attente').length}</div></div>
+  </div>
+  <div class="panel"><div class="tw"><table><thead><tr><th>Étudiant</th><th>Filière</th><th>Montant</th><th>Type</th><th>Sem.</th><th>Date</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+  ${pay.map((p,i)=>{const e=etu.find(e=>e.id===p.etu_id);return`<tr><td>${e?e.prenom+' '+e.nom:p.etu_id}</td><td style="font-size:0.72rem">${e?getFil(e.filiere_id):'—'}</td><td><strong>${p.montant.toLocaleString()} FCFA</strong></td><td>${p.type}</td><td>${p.semestre||'—'}</td><td>${p.date}</td><td><span class="badge ${p.statut==='Validé'?'bg-green':p.statut==='En attente'?'bg-orange':'bg-red'}">${p.statut}</span></td><td style="display:flex;gap:4px"><button class="btn btn-outline btn-xs" onclick="mPay(${i})">✏️</button><button class="btn btn-danger btn-xs" onclick="delPay(${i})">🗑</button></td></tr>`;}).join('')}
+  </tbody></table></div></div>`;
+}
+function mPay(idx=-1){
+  const etu=DB.get('etudiants'),pay=DB.get('paiements'),d=idx>=0?pay[idx]:{};
+  openModal(idx>=0?'✏️ Modifier':'💰 Nouveau paiement',`
+  <div class="form-grid">
+    <div class="fg full"><label>Étudiant</label><select id="yE">${etu.map(e=>`<option value="${e.id}" ${d.etu_id===e.id?'selected':''}>${e.prenom} ${e.nom} (${e.id})</option>`).join('')}</select></div>
+    <div class="fg"><label>Montant (FCFA)</label><input id="yM" type="number" value="${d.montant||''}"></div>
+    <div class="fg"><label>Type</label><input id="yT" type="text" value="${d.type||'Scolarité'}" placeholder="Ex: Tranche 1"></div>
+    <div class="fg"><label>Semestre</label><select id="ySem"><option value="S1" ${d.semestre==='S1'?'selected':''}>Semestre 1</option><option value="S2" ${d.semestre==='S2'?'selected':''}>Semestre 2</option><option value="Annuel">Annuel</option></select></div>
+    <div class="fg"><label>Date</label><input id="yD" type="date" value="${d.date||new Date().toISOString().split('T')[0]}"></div>
+    <div class="fg"><label>Statut</label><select id="yS"><option ${d.statut==='Validé'?'selected':''}>Validé</option><option ${d.statut==='En attente'?'selected':''}>En attente</option><option ${d.statut==='Annulé'?'selected':''}>Annulé</option></select></div>
+  </div>`,
+  `<button class="btn btn-primary" onclick="savePay(${idx})">✅</button><button class="btn btn-outline" onclick="closeModal()">Annuler</button>`);
+}
+function savePay(idx){const m=parseFloat(document.getElementById('yM').value);if(!m||m<=0){toast('Montant invalide','error');return;}const pay=DB.get('paiements');const obj={id:idx>=0?pay[idx].id:genId('PAY'),etu_id:document.getElementById('yE').value,montant:m,type:document.getElementById('yT').value,semestre:document.getElementById('ySem').value,date:document.getElementById('yD').value,statut:document.getElementById('yS').value};if(idx>=0)pay[idx]=obj;else pay.push(obj);DB.set('paiements',pay);closeModal();toast(idx>=0?'Modifié !':'Enregistré !');showPage('paiements');}
+function delPay(i){if(!confirm('Supprimer ?'))return;const p=DB.get('paiements');p.splice(i,1);DB.set('paiements',p);toast('Supprimé');showPage('paiements');}
+
+// ======= PARAMÈTRES AVEC THÈME + MULTI-ADMIN =======
+function pgParams(){
+  const s=DB.obj('settings',{nom:'Institut Sainte Edwige',theme:'light'});
+  const admins=DB.get('admins');
+  const curTheme=document.documentElement.getAttribute('data-theme')||'light';
+  return`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">
+    <div class="panel">
+      <div class="panel-head"><div class="panel-title">🎨 Thème de l'interface</div></div>
+      <div class="theme-toggle">
+        <button class="theme-btn ${curTheme==='light'?'active':''}" onclick="applyTheme('light');showPage('parametres')">☀️ Thème Clair</button>
+        <button class="theme-btn ${curTheme==='dark'?'active':''}" onclick="applyTheme('dark');showPage('parametres')">🌙 Thème Sombre</button>
+      </div>
+      <div style="margin-top:12px;padding:10px;background:var(--bg);border-radius:8px;border:1px solid var(--border);font-size:0.79rem;color:var(--muted)">Le thème est sauvegardé et appliqué à chaque connexion.</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div class="panel-title">🏛 Établissement</div></div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div><label>Nom</label><input id="sN" type="text" value="${s.nom}"></div>
+        <div><label>Adresse</label><input id="sA" type="text" value="${s.adresse||''}"></div>
+        <div><label>Email</label><input id="sE" type="email" value="${s.email||''}"></div>
+        <div><label>Téléphone</label><input id="sT" type="text" value="${s.tel||''}"></div>
+        <button class="btn btn-primary btn-sm" onclick="saveSettings()">💾 Enregistrer</button>
+      </div>
+    </div>
+    <div class="panel" style="grid-column:1/-1">
+      <div class="panel-head"><div class="panel-title">👨‍💼 Gestion des Administrateurs</div><button class="btn btn-primary btn-sm" onclick="mAdmin()">➕ Nouvel admin</button></div>
+      ${admins.map(a=>`<div class="admin-card">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="user-ava" style="background:linear-gradient(135deg,var(--primary),#6B7AF7)">${a.id.toUpperCase().slice(0,2)}</div>
+          <div>
+            <div style="font-weight:600;font-size:0.9rem">${a.nom}</div>
+            <div style="font-size:0.73rem;color:var(--muted)">ID: <strong>${a.id}</strong> · MDP: <strong>${a.pwd}</strong></div>
+            <div style="font-size:0.73rem;color:var(--muted)">${a.email||''}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0">
+          <button class="btn btn-outline btn-xs" onclick="mAdmin(DB.get('admins').find(x=>x.id==='${a.id}'))">✏️</button>
+          ${admins.length>1?`<button class="btn btn-danger btn-xs" onclick="delAdmin('${a.id}')">🗑</button>`:''}
+        </div>
+      </div>`).join('')}
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div class="panel-title">📥 Exports CSV</div></div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <button class="btn btn-outline btn-sm" onclick="expCSV(DB.get('etudiants').map(e=>{const{pwd,...r}=e;return r;}),'etudiants.csv')">📥 Étudiants</button>
+        <button class="btn btn-outline btn-sm" onclick="expCSV(DB.get('professeurs').map(p=>{const{pwd,...r}=p;return r;}),'professeurs.csv')">📥 Professeurs</button>
+        <button class="btn btn-outline btn-sm" onclick="expCSV(DB.get('notes'),'notes.csv')">📥 Notes</button>
+        <button class="btn btn-outline btn-sm" onclick="expCSV(DB.get('paiements'),'paiements.csv')">📥 Paiements</button>
+        <div style="border-top:1px solid var(--border);margin-top:4px;padding-top:8px">
+          <div style="font-size:0.72rem;color:var(--muted);margin-bottom:6px">⚠️ Danger — Irréversible</div>
+          <button class="btn btn-danger btn-sm" style="width:100%;margin-bottom:6px" onclick="if(confirm('Supprimer uniquement les notes de démo ?')){DB.set('notes',[]);toast('Notes vidées !');showPage('parametres');}">🗑 Vider toutes les notes</button>
+          <button class="btn btn-danger btn-sm" style="width:100%" onclick="if(confirm('Réinitialiser TOUTES les données ? Cette action est irréversible.')){localStorage.clear();location.reload();}">🔄 Réinitialiser tout le système</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function saveSettings(){const s=DB.obj('settings',{});s.nom=document.getElementById('sN').value;s.adresse=document.getElementById('sA').value;s.email=document.getElementById('sE').value;s.tel=document.getElementById('sT').value;DB.setObj('settings',s);toast('Paramètres sauvegardés !');}
+
+function mAdmin(d={}){
+  openModal(d&&d.id?'✏️ Modifier admin':'👨‍💼 Nouvel administrateur',`
+  <div class="form-grid">
+    <div class="fg"><label>Identifiant de connexion</label><input id="aId" type="text" value="${d&&d.id||''}" placeholder="Ex: admin3" ${d&&d.id?'readonly':''}></div>
+    <div class="fg"><label>Nom complet</label><input id="aNom" type="text" value="${d&&d.nom||''}" placeholder="Ex: Responsable"></div>
+    <div class="fg"><label>Email</label><input id="aEmail" type="email" value="${d&&d.email||''}"></div>
+    <div class="fg"><label>Mot de passe</label><input id="aPwd" type="text" value="${d&&d.pwd||''}" placeholder="Mot de passe"></div>
+  </div>`,
+  `<button class="btn btn-primary" onclick="saveAdmin('${d&&d.id||''}')">✅ Enregistrer</button><button class="btn btn-outline" onclick="closeModal()">Annuler</button>`);
+}
+function saveAdmin(eid){
+  const id=eid||document.getElementById('aId').value.trim();
+  const nom=document.getElementById('aNom').value.trim();
+  const pwd=document.getElementById('aPwd').value.trim();
+  if(!id||!nom||!pwd){toast('ID, nom et mot de passe requis','error');return;}
+  const arr=DB.get('admins');
+  const obj={id,nom,pwd,email:document.getElementById('aEmail').value,role:'admin'};
+  if(eid){const i=arr.findIndex(a=>a.id===eid);if(i>=0)arr[i]=obj;}
+  else{if(arr.find(a=>a.id===id)){toast('Cet identifiant existe déjà','error');return;}arr.push(obj);}
+  DB.set('admins',arr);closeModal();toast(eid?'Admin modifié !':'Admin créé !');showPage('parametres');
+}
+function delAdmin(id){
+  if(id===CU.id){toast('Vous ne pouvez pas supprimer votre propre compte','error');return;}
+  if(!confirm('Supprimer cet administrateur ?'))return;
+  DB.set('admins',DB.get('admins').filter(a=>a.id!==id));toast('Admin supprimé');showPage('parametres');
+}
+
+// ======= EMPLOI DU TEMPS =======
+const JOURS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi'];
+const HEURES=['07h-09h','09h-11h','11h-13h','14h-16h','16h-18h'];
+const EC=['rgba(61,90,241,0.14)','rgba(12,200,131,0.14)','rgba(255,139,61,0.14)','rgba(139,92,246,0.14)','rgba(240,61,61,0.14)'];
+const ET=['#2941D4','#07A068','#C96B1A','#6D28D9','#C02A2A'];
+
+function pgProfHome(){
+  const myN=DB.get('notes').filter(n=>n.prof_id===CU.id);
+  const myP=DB.get('presences').filter(p=>p.prof_id===CU.id);
+  const myE=DB.get('edt').filter(e=>e.prof_id===CU.id);
+  return`<div class="wc teal">
+    <div style="font-size:0.65rem;opacity:0.75;text-transform:uppercase;letter-spacing:2px;margin-bottom:4px">Espace Professeur</div>
+    <div class="wc-name">Prof. ${CU.prenom} ${CU.nom}</div>
+    <div class="wc-info">Matière : ${CU.matiere}</div>
+    <div class="wc-badges"><span class="wc-badge">📝 ${myN.length} notes</span><span class="wc-badge">✅ ${myP.length} présences</span><span class="wc-badge">📅 ${myE.length} cours planifiés</span></div>
+  </div>
+  <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Notes saisies</div><div class="stat-icon si-teal">📝</div></div><div class="stat-value">${myN.length}</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Présences</div><div class="stat-icon si-green">✅</div></div><div class="stat-value">${myP.length}</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Étudiants notés</div><div class="stat-icon si-blue">🎓</div></div><div class="stat-value">${[...new Set(myN.map(n=>n.etu_id))].length}</div></div>
+  </div>
+  <div class="panel"><div class="panel-title" style="margin-bottom:10px">⚡ Accès rapide</div>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:9px">
+    ${[['📅','Emploi du temps','prof-edt'],['📝','Saisir notes','prof-notes'],['✅','Absences','prof-abs'],['🎓','Mes étudiants','prof-etu']].map(([i,l,p])=>`<div style="background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:14px;text-align:center;cursor:pointer" onclick="showProfPage('${p}')"><div style="font-size:1.4rem">${i}</div><div style="font-size:0.76rem;font-weight:600;margin-top:5px">${l}</div></div>`).join('')}
+  </div></div>`;
+}
+
+function pgProfEdt(){
+  const edt=DB.get('edt').filter(e=>e.prof_id===CU.id);
+  const cols=['60px',...JOURS.map(()=>'1fr')].join(' ');
+  return`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+    <span style="color:var(--muted);font-size:0.81rem">${edt.length} cours planifié(s)</span>
+    <div style="display:flex;gap:7px">
+      <button class="btn btn-green btn-sm" onclick="dlEdtPDF()">📄 Télécharger PDF</button>
+      <button class="btn btn-primary btn-sm" onclick="mEdt()">➕ Ajouter cours</button>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div class="panel-title">📅 Mon emploi du temps — Semaine type</div></div>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+      <div class="edt-grid" style="grid-template-columns:${cols};min-width:480px">
+        <div class="edt-hdr" style="background:var(--bg);color:var(--muted)"></div>
+        ${JOURS.map(j=>`<div class="edt-hdr">${j}</div>`).join('')}
+        ${HEURES.map(h=>`<div class="edt-time">${h}</div>${JOURS.map((j,ji)=>{
+          const c=edt.find(e=>e.jour===j&&e.heure===h);
+          return`<div class="edt-cell">${c?`<div class="edt-course" style="background:${EC[ji%5]};color:${ET[ji%5]}">
+            <div style="font-weight:700;font-size:0.67rem">${c.matiere}</div>
+            <div style="font-size:0.6rem;opacity:.75">${c.salle||''} ${c.classe?'·'+c.classe:''}</div>
+            <button onclick="delEdt('${c.id}')" style="float:right;background:none;border:none;cursor:pointer;font-size:0.65rem;opacity:0.6;margin-top:-2px">✕</button>
+          </div>`:''}</div>`;}).join('')}`).join('')}
+      </div>
+    </div>
+  </div>
+  ${edt.length?`<div class="panel"><div class="panel-head"><div class="panel-title">Liste des cours</div></div><div class="tw"><table><thead><tr><th>Jour</th><th>Heure</th><th>Matière</th><th>Classe</th><th>Salle</th><th>Action</th></tr></thead><tbody>${edt.map(e=>`<tr><td>${e.jour}</td><td>${e.heure}</td><td>${e.matiere}</td><td>${e.classe||'—'}</td><td>${e.salle||'—'}</td><td><button class="btn btn-danger btn-xs" onclick="delEdt('${e.id}')">🗑</button></td></tr>`).join('')}</tbody></table></div></div>`:''}`;
+}
+
+function mEdt(){
+  const cls=DB.get('classes');
+  openModal('➕ Ajouter un cours',`
+  <div class="form-grid">
+    <div class="fg"><label>Jour</label><select id="edJ">${JOURS.map(j=>`<option>${j}</option>`).join('')}</select></div>
+    <div class="fg"><label>Heure</label><select id="edH">${HEURES.map(h=>`<option>${h}</option>`).join('')}</select></div>
+    <div class="fg"><label>Matière</label><input id="edM" type="text" value="${CU.matiere}"></div>
+    <div class="fg"><label>Salle</label><input id="edS" type="text" placeholder="Ex: Salle A1"></div>
+    <div class="fg full"><label>Classe</label><select id="edC"><option value="">—</option>${cls.map(c=>`<option value="${c.nom}">${c.nom}</option>`).join('')}</select></div>
+  </div>`,
+  `<button class="btn btn-primary" onclick="saveEdt()">✅ Ajouter</button><button class="btn btn-outline" onclick="closeModal()">Annuler</button>`);
+}
+function saveEdt(){
+  const jour=document.getElementById('edJ').value,heure=document.getElementById('edH').value,mat=document.getElementById('edM').value.trim();
+  if(!mat){toast('Matière requise','error');return;}
+  const edt=DB.get('edt');
+  if(edt.find(e=>e.prof_id===CU.id&&e.jour===jour&&e.heure===heure)){toast('Créneau déjà occupé !','error');return;}
+  edt.push({id:genId('EDT'),prof_id:CU.id,jour,heure,matiere:mat,salle:document.getElementById('edS').value,classe:document.getElementById('edC').value});
+  DB.set('edt',edt);closeModal();toast('Cours ajouté !');showProfPage('prof-edt');
+}
+function delEdt(id){DB.set('edt',DB.get('edt').filter(e=>e.id!==id));toast('Supprimé');showProfPage('prof-edt');}
+
+// ===== TÉLÉCHARGEMENT EDT EN PDF =====
+function dlEdtPDF(){
+  const edt=DB.get('edt').filter(e=>e.prof_id===CU.id);
+  const s=DB.obj('settings',{nom:'Institut Sainte Edwige',adresse:'Ouagadougou, Burkina Faso'});
+  const cols=['65px',...JOURS.map(()=>'1fr')].join(' ');
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>EDT — Prof. ${CU.nom}</title>
+<style>
+@page{size:A4 landscape;margin:1.5cm;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Arial',sans-serif;color:#1A1F3C;background:#fff;}
+.header{text-align:center;border-bottom:3px solid #3D5AF1;padding-bottom:14px;margin-bottom:18px;}
+.school{font-size:1.1rem;font-weight:bold;color:#3D5AF1;}
+.sub{color:#555;font-size:0.82rem;margin-top:4px;}
+.prof-info{font-size:0.88rem;color:#333;margin-top:5px;}
+.grid{display:grid;grid-template-columns:${cols};gap:2px;background:#CBD5E1;border-radius:6px;overflow:hidden;}
+.hdr{background:#EEF1FE;padding:7px 4px;font-size:0.68rem;font-weight:700;color:#2941D4;text-align:center;text-transform:uppercase;letter-spacing:1px;}
+.hdr-empty{background:#F5F7FF;}
+.time{background:#F5F7FF;padding:5px 3px;font-size:0.66rem;color:#6B7699;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;}
+.cell{background:#fff;padding:3px;min-height:50px;}
+.course{border-radius:5px;padding:5px 6px;font-size:0.68rem;font-weight:600;height:100%;border-left:3px solid;}
+.footer{text-align:center;margin-top:18px;color:#94A3B8;font-size:0.73rem;border-top:1px solid #E4E9F8;padding-top:10px;}
+.legend{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:0.72rem;color:#555;}
+.leg-dot{width:11px;height:11px;border-radius:3px;}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+</style></head><body>
+<div class="header">
+  <div class="school">✝️ ${s.nom}</div>
+  <div class="sub">${s.adresse||''}</div>
+  <div class="prof-info">Emploi du temps — <strong>Prof. ${CU.prenom} ${CU.nom}</strong> · Matière : ${CU.matiere} · Année 2025–2026</div>
+</div>
+<div class="grid">
+  <div class="hdr hdr-empty"></div>
+  ${JOURS.map(j=>`<div class="hdr">${j}</div>`).join('')}
+  ${HEURES.map(h=>`<div class="time">${h.replace('-','–')}</div>${JOURS.map((j,ji)=>{
+    const c=edt.find(e=>e.jour===j&&e.heure===h);
+    const bgs=['#EEF1FE','#E6FBF3','#FFF3E9','#F3EFFE','#FEF0F0'];
+    const bds=['#3D5AF1','#0CC883','#FF8B3D','#8B5CF6','#F03D3D'];
+    return`<div class="cell">${c?`<div class="course" style="background:${bgs[ji%5]};border-left-color:${bds[ji%5]};color:${bds[ji%5]}"><div style="font-weight:700">${c.matiere}</div>${c.classe?`<div style="font-size:0.6rem;opacity:0.85;margin-top:1px">📋 ${c.classe}</div>`:''} ${c.salle?`<div style="font-size:0.6rem;opacity:0.85">🚪 ${c.salle}</div>`:''}</div>`:''}</div>`;}).join('')}`).join('')}
+</div>
+${edt.length?`<div class="legend">${[...new Set(edt.map(e=>e.matiere))].slice(0,5).map((m,i)=>{const bgs=['#EEF1FE','#E6FBF3','#FFF3E9','#F3EFFE','#FEF0F0'];const bds=['#3D5AF1','#0CC883','#FF8B3D','#8B5CF6','#F03D3D'];return`<div class="leg-item"><div class="leg-dot" style="background:${bgs[i%5]};border:1px solid ${bds[i%5]}"></div>${m}</div>`;}).join('')}</div>`:''}
+<div class="footer">Document généré le ${new Date().toLocaleDateString('fr-FR')} | Sainte Edwige — Système de gestion scolaire</div>
+</body></html>`;
+  const w=window.open('','_blank','width=1050,height=750');
+  if(!w){toast('Autorisez les popups pour télécharger','error');return;}
+  w.document.write(html);w.document.close();
+  w.onload=()=>{setTimeout(()=>{w.print();},600);};
+  toast('Fenêtre PDF ouverte — Choisissez "Enregistrer en PDF"','info');
+}
+
+// ======= NOTES PROFESSEUR =======
+function pgProfNotes(){
+  const etu=DB.get('etudiants'),myN=DB.get('notes').filter(n=>n.prof_id===CU.id);
+  return`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+    <span style="color:var(--muted);font-size:0.81rem">${myN.length} note(s) — Formule: ((N1+N2)/2) × Coef</span>
+    <button class="btn btn-primary btn-sm" onclick="mNoteProf()">➕ Saisir note</button>
+  </div>
+  <div class="panel"><div class="tw"><table><thead><tr><th>Étudiant</th><th>Matière</th><th>Sem.</th><th>N1</th><th>N2</th><th>Moy.Mod</th><th>Note Pondérée</th><th>Actions</th></tr></thead><tbody>
+  ${myN.map((_n)=>{
+    const allN=DB.get('notes');const idx=allN.findIndex(x=>x.id===_n.id);
+    const e=etu.find(e=>e.id===_n.etu_id);
+    const mM=moyMod(_n.n1,_n.n2).toFixed(2);const np=notePond(_n.n1,_n.n2,_n.coef).toFixed(2);
+    return`<tr><td><div class="av"><div class="ava" style="background:${e?abg(e.id):'#999'}">${e?ini(e.nom,e.prenom):'??'}</div>${e?e.prenom+' '+e.nom:_n.etu_id}</div></td><td>${_n.matiere}</td><td><span class="badge ${_n.semestre==='S1'?'bg-blue':'bg-purple'}">${_n.semestre}</span></td><td>${_n.n1}</td><td>${_n.n2}</td><td><span class="badge ${gc(mM)}">${mM}/20</span></td><td><strong>${np}</strong></td><td style="display:flex;gap:4px"><button class="btn btn-outline btn-xs" onclick="mNoteProf(${idx})">✏️</button><button class="btn btn-danger btn-xs" onclick="delNoteP(${idx})">🗑</button></td></tr>`;}).join('')}
+  </tbody></table></div></div>`;
+}
+function mNoteProf(idx=-1){
+  const etu=DB.get('etudiants'),mods=DB.get('modules'),notes=DB.get('notes'),d=idx>=0?notes[idx]:{};
+  openModal(idx>=0?'✏️ Modifier note':'📝 Saisir une note',`
+  <div class="form-grid">
+    <div class="fg full"><label>Étudiant</label><select id="npE">${etu.map(e=>`<option value="${e.id}" ${d.etu_id===e.id?'selected':''}>${e.prenom} ${e.nom} (${getFil(e.filiere_id)} · ${e.niveau})</option>`).join('')}</select></div>
+    <div class="fg full"><label>Module (optionnel)</label><select id="npMod" onchange="fillModP()"><option value="">Saisir manuellement</option>${mods.map(m=>`<option value="${m.nom}|${m.coef}|${m.semestre}" ${d.matiere===m.nom?'selected':''}>${m.nom} — ${m.niveau} ${m.semestre} (Coef ${m.coef})</option>`).join('')}</select></div>
+    <div class="fg"><label>Matière</label><input id="npM" type="text" value="${d.matiere||CU.matiere}"></div>
+    <div class="fg"><label>Semestre</label><select id="npS">${getSems().map(s=>`<option ${d.semestre===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="fg"><label>Note 1 /20</label><input id="npN1" type="number" min="0" max="20" step="0.5" value="${d.n1||''}"></div>
+    <div class="fg"><label>Note 2 /20</label><input id="npN2" type="number" min="0" max="20" step="0.5" value="${d.n2||''}"></div>
+    <div class="fg full"><label>Coefficient</label><input id="npC" type="number" min="1" max="10" value="${d.coef||1}"></div>
+  </div>`,
+  `<button class="btn btn-primary" onclick="saveNoteP(${idx})">✅ Enregistrer</button><button class="btn btn-outline" onclick="closeModal()">Annuler</button>`);
+}
+function fillModP(){const v=document.getElementById('npMod').value;if(!v)return;const p=v.split('|');const m=document.getElementById('npM');const c=document.getElementById('npC');const s=document.getElementById('npS');if(m)m.value=p[0];if(c)c.value=p[1];if(s)s.value=p[2];}
+function saveNoteP(idx){
+  const n1=parseFloat(document.getElementById('npN1').value);const n2=parseFloat(document.getElementById('npN2').value);
+  const coef=parseInt(document.getElementById('npC').value);const mat=document.getElementById('npM').value.trim();
+  if(!mat||isNaN(n1)||n1<0||n1>20||isNaN(n2)||n2<0||n2>20){toast('Données invalides','error');return;}
+  const notes=DB.get('notes');
+  const obj={id:idx>=0?notes[idx].id:genId('N'),etu_id:document.getElementById('npE').value,matiere:mat,semestre:document.getElementById('npS').value,n1,n2,coef,prof_id:CU.id,annee:'2025-2026'};
+  if(idx>=0)notes[idx]=obj;else notes.push(obj);
+  DB.set('notes',notes);closeModal();toast(idx>=0?'Modifiée !':'Ajoutée !');showProfPage('prof-notes');
+}
+function delNoteP(i){const n=DB.get('notes');n.splice(i,1);DB.set('notes',n);toast('Supprimée');showProfPage('prof-notes');}
+
+// ======= ABSENCES PROF =======
+function pgProfAbs(){
+  const myP=DB.get('presences').filter(p=>p.prof_id===CU.id),etu=DB.get('etudiants');
+  return`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+    <span style="color:var(--muted);font-size:0.81rem">${myP.length} enregistrement(s)</span>
+    <button class="btn btn-primary btn-sm" onclick="mPres('${CU.id}')">✅ Marquer présences</button>
+  </div>
+  <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Présents</div><div class="stat-icon si-green">✅</div></div><div class="stat-value">${myP.filter(p=>p.statut==='Présent').length}</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Absents</div><div class="stat-icon si-red">❌</div></div><div class="stat-value">${myP.filter(p=>p.statut==='Absent').length}</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Retards</div><div class="stat-icon si-orange">⏰</div></div><div class="stat-value">${myP.filter(p=>p.statut==='Retard').length}</div></div>
+  </div>
+  <div class="panel"><div class="tw"><table><thead><tr><th>Étudiant</th><th>Cours</th><th>Date</th><th>Statut</th></tr></thead><tbody>
+  ${myP.map(p=>{const e=etu.find(e=>e.id===p.etu_id);return`<tr><td>${e?e.prenom+' '+e.nom:p.etu_id}</td><td>${p.cours}</td><td>${p.date}</td><td><span class="badge ${p.statut==='Présent'?'bg-green':p.statut==='Retard'?'bg-orange':'bg-red'}">${p.statut}</span></td></tr>`;}).join('')}
+  </tbody></table></div></div>`;
+}
+
+// ======= MES ÉTUDIANTS PROF =======
+function pgProfEtu(){
+  const etu=DB.get('etudiants');
+  const myNEtu=[...new Set(DB.get('notes').filter(n=>n.prof_id===CU.id).map(n=>n.etu_id))];
+  const myEtu=etu.filter(e=>myNEtu.includes(e.id));
+  return`<div class="panel">
+    <div class="panel-head"><div class="panel-title">🎓 Étudiants avec notes (${myEtu.length})</div></div>
+    ${myEtu.length?`<div class="tw"><table><thead><tr><th>Étudiant</th><th>Filière</th><th>Niv.</th><th>Moy. S1</th><th>Moy. S2</th><th>Moy. gén.</th></tr></thead><tbody>
+    ${myEtu.map(e=>{
+      const ns1=DB.get('notes').filter(n=>n.etu_id===e.id&&n.prof_id===CU.id&&n.semestre==='S1');
+      const ns2=DB.get('notes').filter(n=>n.etu_id===e.id&&n.prof_id===CU.id&&n.semestre==='S2');
+      const all=DB.get('notes').filter(n=>n.etu_id===e.id&&n.prof_id===CU.id);
+      const m1=calcMoy(ns1),m2=calcMoy(ns2),ma=calcMoy(all);
+      return`<tr><td><div class="av"><div class="ava" style="background:${abg(e.id)}">${ini(e.nom,e.prenom)}</div>${e.prenom} ${e.nom}</div></td><td style="font-size:0.72rem">${getFil(e.filiere_id)}</td><td>${e.niveau}</td><td><span class="badge ${m1.v==='N/A'?'bg-orange':gc(m1.n)}">${m1.v}/20</span></td><td><span class="badge ${m2.v==='N/A'?'bg-orange':gc(m2.n)}">${m2.v}/20</span></td><td><span class="badge ${ma.v==='N/A'?'bg-orange':gc(ma.n)}">${ma.v}/20</span></td></tr>`;}).join('')}
+    </tbody></table></div>`:`<p style="color:var(--muted);text-align:center;padding:20px">Aucun étudiant noté.</p>`}
+  </div>
+  <div class="panel"><div class="panel-head"><div class="panel-title">Tous les étudiants inscrits</div><button class="btn btn-primary btn-sm" onclick="showProfPage('prof-notes')">➕ Saisir note</button></div>
+  <div class="tw"><table><thead><tr><th>Étudiant</th><th>Filière</th><th>Niveau</th><th>Classe</th></tr></thead><tbody>
+  ${etu.map(e=>{const cl=DB.get('classes').find(c=>c.id===e.classe_id);return`<tr><td><div class="av"><div class="ava" style="background:${abg(e.id)}">${ini(e.nom,e.prenom)}</div>${e.prenom} ${e.nom}</div></td><td style="font-size:0.72rem">${getFil(e.filiere_id)}</td><td>${e.niveau}</td><td style="font-size:0.72rem">${cl?cl.nom:'—'}</td></tr>`;}).join('')}
+  </tbody></table></div></div>`;
+}
+
+// ======= ESPACE ÉTUDIANT =======
+function pgStuHome(){
+  const notes=DB.get('notes').filter(n=>n.etu_id===CU.id);
+  const ns1=notes.filter(n=>n.semestre==='S1'),ns2=notes.filter(n=>n.semestre==='S2');
+  const m1=calcMoy(ns1),m2=calcMoy(ns2),mAll=calcMoy(notes);
+  const paye=DB.get('paiements').filter(p=>p.etu_id===CU.id&&p.statut==='Validé').reduce((s,p)=>s+p.montant,0);
+  const scol=getPrix(CU.filiere_id,CU.niveau);const reste=Math.max(0,scol-paye);
+  const resteLabel=reste===0?'Tout réglé ✓':reste.toLocaleString()+' FCFA';
+  const abs=DB.get('presences').filter(p=>p.etu_id===CU.id&&p.statut==='Absent').length;
+  const cl=DB.get('classes').find(c=>c.id===CU.classe_id);const fil=DB.get('filieres').find(f=>f.id===CU.filiere_id);
+  return`<div class="wc blue">
+    <div style="font-size:0.65rem;opacity:0.75;text-transform:uppercase;letter-spacing:2px;margin-bottom:4px">Bienvenue</div>
+    <div class="wc-name">${CU.prenom} ${CU.nom}</div>
+    <div class="wc-info">${CU.id} · ${fil?fil.nom:'—'} · ${CU.niveau}</div>
+    <div class="wc-badges">${cl?`<span class="wc-badge">🏫 ${cl.nom}</span>`:''}<span class="wc-badge">💰 Scolarité: ${scol.toLocaleString()} FCFA</span></div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Moy. S1</div><div class="stat-icon si-blue">📊</div></div><div class="stat-value" style="font-size:1.4rem">${m1.v}</div><div class="stat-change">/20</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Moy. S2</div><div class="stat-icon si-purple">📊</div></div><div class="stat-value" style="font-size:1.4rem">${m2.v}</div><div class="stat-change">/20</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Reste à payer</div><div class="stat-icon ${reste>0?'si-orange':'si-green'}">${reste>0?'💰':'✅'}</div></div><div class="stat-value" style="font-size:${reste>0?'1.2rem':'1rem'}">${reste>0?(reste/1000).toFixed(0)+'K':'OK'}</div><div class="stat-change ${reste>0?'down':'up'}">${reste>0?'FCFA dû':'Soldé ✓'}</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-label">Absences</div><div class="stat-icon ${abs>0?'si-red':'si-green'}">📅</div></div><div class="stat-value">${abs}</div><div class="stat-change ${abs>0?'down':'up'}">${abs>0?'à régulariser':'Aucune ✓'}</div></div>
+  </div>
+  <div class="panel"><div class="panel-title" style="margin-bottom:10px">Accès rapide</div>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:9px">
+    ${[['📝','Mes notes','stu-notes'],['💰','Ma scolarité','stu-scol'],['📅','Absences','stu-abs'],['📄','Bulletin','stu-bulletin']].map(([i,l,p])=>`<div style="background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:13px;text-align:center;cursor:pointer" onclick="showStuPage('${p}')"><div style="font-size:1.4rem">${i}</div><div style="font-size:0.75rem;font-weight:600;margin-top:4px">${l}</div></div>`).join('')}
+  </div></div>`;
+}
+
+let _curSem='S1';
+function pgStuNotes(){
+  const notes=DB.get('notes').filter(n=>n.etu_id===CU.id);
+  const ns1=notes.filter(n=>n.semestre==='S1'),ns2=notes.filter(n=>n.semestre==='S2');
+  const m1=calcMoy(ns1),m2=calcMoy(ns2),mAll=calcMoy(notes);
+  const fil=DB.get('filieres').find(f=>f.id===CU.filiere_id);
+  const mods=fil?DB.get('modules').filter(m=>m.filiere_id===fil.id&&m.niveau===CU.niveau):[];
+
+  function renderSemNotes(ns,sem,moy){
+    const color=sem==='S1'?'bg-blue':'bg-purple';
+    const bg=sem==='S1'?'var(--primary-light)':'var(--purple-light)';
+    const tc=sem==='S1'?'var(--primary)':'var(--purple)';
+    const modsForSem=mods.filter(m=>m.semestre===sem);
+    return`<div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 13px;border-radius:9px;margin-bottom:11px;background:${bg}">
+        <span style="font-weight:700;color:${tc}">📚 Semestre ${sem.replace('S','')} — ${CU.niveau}</span>
+        <span class="badge ${color}">Moy. : ${moy.v}/20</span>
+      </div>
+      ${modsForSem.length&&!ns.length?`<div style="background:var(--bg);border-radius:8px;padding:10px;margin-bottom:10px;font-size:0.78rem;color:var(--muted)">Modules prévus : ${modsForSem.map(m=>`<span class="badge bg-blue" style="margin:2px">${m.nom} (Coef ${m.coef})</span>`).join('')}</div>`:''}
+      ${ns.length?`<div class="tw"><table><thead><tr><th>Matière</th><th>Coef</th><th>Note 1</th><th>Note 2</th><th>Moy. Mod.<br><small>((N1+N2)/2)</small></th><th>Note Pondérée<br><small>(Moy.×Coef)</small></th></tr></thead><tbody>
+      ${ns.map(n=>{const mM=moyMod(n.n1,n.n2).toFixed(2);const np=notePond(n.n1,n.n2,n.coef).toFixed(2);const pf=DB.get('professeurs').find(x=>x.id===n.prof_id);return`<tr><td><div style="font-weight:600">${n.matiere}</div>${pf?`<div style="font-size:0.69rem;color:var(--muted)">Prof. ${pf.nom}</div>`:''}</td><td style="text-align:center">${n.coef}</td><td style="text-align:center"><span class="badge ${gc(n.n1)}">${n.n1}/20</span></td><td style="text-align:center"><span class="badge ${gc(n.n2)}">${n.n2}/20</span></td><td style="text-align:center"><span class="badge ${gc(mM)}">${mM}/20</span></td><td style="text-align:center"><strong>${np}</strong></td></tr>`;}).join('')}
+      <tr style="background:var(--card2);font-weight:700"><td colspan="4" style="text-align:right">Moy. Sem. ${sem} :</td><td colspan="2" style="text-align:center"><span class="badge ${moy.v==='N/A'?'bg-orange':gc(moy.n)}" style="font-size:0.85rem;padding:4px 13px">${moy.v}/20</span></td></tr>
+      </tbody></table></div>`:`<p style="color:var(--muted);font-size:0.81rem;padding:12px 0">Aucune note pour ce semestre.</p>`}
+    </div>`;
+  }
+
+  return`<div class="panel">
+    <div class="panel-head"><div class="panel-title">Mes notes par semestre</div><span class="badge bg-green">2025–2026</span></div>
+    <div class="sem-tabs">
+      <button class="sem-tab ${_curSem==='S1'?'active s1':''}" onclick="_curSem='S1';refreshSemView()">
+        <span class="sem-num">S1</span>Semestre 1<br><small style="font-weight:400;color:var(--muted)">Moy. ${m1.v}/20</small>
+      </button>
+      <button class="sem-tab ${_curSem==='S2'?'active s2':''}" onclick="_curSem='S2';refreshSemView()">
+        <span class="sem-num">S2</span>Semestre 2<br><small style="font-weight:400;color:var(--muted)">Moy. ${m2.v}/20</small>
+      </button>
+    </div>
+    <div id="semView">${_curSem==='S1'?renderSemNotes(ns1,'S1',m1):renderSemNotes(ns2,'S2',m2)}</div>
+    <div style="margin-top:16px;padding-top:14px;border-top:2px solid var(--border)">
+      <div style="background:var(--card2);border-radius:10px;padding:13px">
+        <div style="font-size:0.77rem;color:var(--muted);margin-bottom:7px;font-weight:600">📊 FORMULE DE CALCUL</div>
+        <div style="font-size:0.8rem;color:var(--text);line-height:1.9">
+          • <strong>Moy. module</strong> = (Note 1 + Note 2) ÷ 2<br>
+          • <strong>Note pondérée</strong> = Moy. module × Coefficient<br>
+          • <strong>Moy. générale</strong> = Σ(Notes pondérées) ÷ Σ(Coefficients)
+        </div>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--card);border-radius:8px;border:1px solid var(--border)">
+          <span style="font-weight:600;font-size:0.84rem">Moyenne générale annuelle</span>
+          <span class="badge ${mAll.v==='N/A'?'bg-orange':gc(mAll.n)}" style="font-size:1rem;padding:6px 16px">${mAll.v}/20</span>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function refreshSemView(){
+  const notes=DB.get('notes').filter(n=>n.etu_id===CU.id);
+  const ns=notes.filter(n=>n.semestre===_curSem);
+  const moy=calcMoy(ns);
+  const color=_curSem==='S1'?'bg-blue':'bg-purple';
+  const bg=_curSem==='S1'?'var(--primary-light)':'var(--purple-light)';
+  const tc=_curSem==='S1'?'var(--primary)':'var(--purple)';
+  const fil=DB.get('filieres').find(f=>f.id===CU.filiere_id);
+  const mods=fil?DB.get('modules').filter(m=>m.filiere_id===fil.id&&m.niveau===CU.niveau&&m.semestre===_curSem):[];
+  const el=document.getElementById('semView');if(!el)return;
+  el.innerHTML=`<div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 13px;border-radius:9px;margin-bottom:11px;background:${bg}">
+      <span style="font-weight:700;color:${tc}">📚 Semestre ${_curSem.replace('S','')} — ${CU.niveau}</span>
+      <span class="badge ${color}">Moy. : ${moy.v}/20</span>
+    </div>
+    ${mods.length&&!ns.length?`<div style="background:var(--bg);border-radius:8px;padding:10px;margin-bottom:10px;font-size:0.78rem;color:var(--muted)">Modules prévus : ${mods.map(m=>`<span class="badge bg-blue" style="margin:2px">${m.nom} (Coef ${m.coef})</span>`).join('')}</div>`:''}
+    ${ns.length?`<div class="tw"><table><thead><tr><th>Matière</th><th>Coef</th><th>Note 1</th><th>Note 2</th><th>Moy. Mod.</th><th>Note Pondérée</th></tr></thead><tbody>
+    ${ns.map(n=>{const mM=moyMod(n.n1,n.n2).toFixed(2);const np=notePond(n.n1,n.n2,n.coef).toFixed(2);const pf=DB.get('professeurs').find(x=>x.id===n.prof_id);return`<tr><td><div style="font-weight:600">${n.matiere}</div>${pf?`<div style="font-size:0.69rem;color:var(--muted)">Prof. ${pf.nom}</div>`:''}</td><td style="text-align:center">${n.coef}</td><td style="text-align:center"><span class="badge ${gc(n.n1)}">${n.n1}/20</span></td><td style="text-align:center"><span class="badge ${gc(n.n2)}">${n.n2}/20</span></td><td style="text-align:center"><span class="badge ${gc(mM)}">${mM}/20</span></td><td style="text-align:center"><strong>${np}</strong></td></tr>`;}).join('')}
+    <tr style="background:var(--card2);font-weight:700"><td colspan="4" style="text-align:right">Moy. Sem. ${_curSem} :</td><td colspan="2" style="text-align:center"><span class="badge ${moy.v==='N/A'?'bg-orange':gc(moy.n)}" style="font-size:0.85rem;padding:4px 13px">${moy.v}/20</span></td></tr>
+    </tbody></table></div>`:`<p style="color:var(--muted);font-size:0.81rem;padding:12px 0">Aucune note pour ce semestre.</p>`}
+  </div>`;
+  document.querySelectorAll('.sem-tab').forEach((b,i)=>{
+    b.className='sem-tab'+(_curSem==='S1'&&i===0?' active s1':_curSem==='S2'&&i===1?' active s2':'');
+  });
+}
+
+function pgStuScol(){
+  const allPay=DB.get('paiements').filter(p=>p.etu_id===CU.id);
+  const pay=allPay.filter(p=>p.statut==='Validé');
+  const paye=pay.reduce((s,p)=>s+p.montant,0);
+  const scol=getPrix(CU.filiere_id,CU.niveau);
+  const reste=Math.max(0,scol-paye);
+  const pct=Math.min(100,Math.round(paye/scol*100));
+  const solde=reste===0?'Soldé':reste<scol?'Partiel':'Non payé';
+  const soldeBadge=reste===0?'bg-green':reste<scol?'bg-orange':'bg-red';
+  const fil=DB.get('filieres').find(f=>f.id===CU.filiere_id);
+  return`<div class="panel">
+    <div class="panel-head"><div class="panel-title">Ma scolarité — 2025–2026</div><span class="badge ${soldeBadge}">${solde}</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:0.76rem;margin-bottom:4px">
+      <span style="color:var(--green);font-weight:600">✅ ${paye.toLocaleString()} FCFA payés</span>
+      <span style="color:${reste>0?'var(--red)':'var(--green)'};font-weight:600">${reste>0?'❌ '+reste.toLocaleString()+' FCFA restants':'✅ Tout réglé'}</span>
+    </div>
+    <div class="bbar"><div class="bfill" style="width:${pct}%;background:linear-gradient(90deg,var(--green),#34D399)"></div></div>
+    <div style="font-size:0.7rem;color:var(--muted);margin-bottom:14px">Scolarité totale ${fil?fil.nom:''} · ${getNvL(CU.niveau)} : <strong>${scol.toLocaleString()} FCFA</strong> — ${pct}% payé</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px">
+      <div style="background:var(--bg);border-radius:9px;padding:12px;text-align:center;border:1px solid var(--border)"><div style="font-size:0.66rem;color:var(--muted);text-transform:uppercase">Total dû</div><div style="font-family:var(--head);font-size:1.1rem;font-weight:700">${scol.toLocaleString()}</div><div style="font-size:0.66rem;color:var(--muted)">FCFA</div></div>
+      <div style="background:var(--green-light);border-radius:9px;padding:12px;text-align:center;border:1px solid #A7F3D0"><div style="font-size:0.66rem;color:var(--green);text-transform:uppercase">Payé</div><div style="font-family:var(--head);font-size:1.1rem;font-weight:700;color:var(--green)">${paye.toLocaleString()}</div><div style="font-size:0.66rem;color:var(--muted)">FCFA</div></div>
+      <div style="background:${reste>0?'var(--red-light)':'var(--green-light)'};border-radius:9px;padding:12px;text-align:center;border:1px solid ${reste>0?'#FECACA':'#A7F3D0'}"><div style="font-size:0.66rem;color:${reste>0?'var(--red)':'var(--green)'};text-transform:uppercase">Reste</div><div style="font-family:var(--head);font-size:1.1rem;font-weight:700;color:${reste>0?'var(--red)':'var(--green)'}">${reste.toLocaleString()}</div><div style="font-size:0.66rem;color:var(--muted)">FCFA</div></div>
+    </div>
+    <div class="tw"><table><thead><tr><th>Date</th><th>Montant</th><th>Type</th><th>Semestre</th><th>Statut</th></tr></thead><tbody>
+    ${allPay.length?allPay.map(p=>`<tr><td>${p.date}</td><td><strong>${p.montant.toLocaleString()} FCFA</strong></td><td>${p.type}</td><td>${p.semestre||'—'}</td><td><span class="badge ${p.statut==='Validé'?'bg-green':p.statut==='En attente'?'bg-orange':'bg-red'}">${p.statut}</span></td></tr>`).join(''):'<tr><td colspan="5" style="text-align:center;color:var(--muted)">Aucun paiement enregistré</td></tr>'}
+    </tbody></table></div>
+    ${reste>0?`<div style="margin-top:12px;background:var(--orange-light);border:1px solid #FDE68A;border-radius:9px;padding:11px;font-size:0.79rem;color:#92400E">⚠️ Il vous reste <strong>${reste.toLocaleString()} FCFA</strong> à régler (${pct}% payé). Contactez l'administration.</div>`:'<div style="margin-top:12px;background:var(--green-light);border:1px solid #A7F3D0;border-radius:9px;padding:11px;font-size:0.79rem;color:#065F46">✅ Scolarité entièrement payée. Félicitations !</div>'}
+  </div>`;
+}
+
+function pgStuAbs(){
+  const pres=DB.get('presences').filter(p=>p.etu_id===CU.id);const nj=pres.filter(p=>p.statut==='Absent').length;
+  if(!pres.length)return`<div class="panel"><p style="color:var(--muted);text-align:center;padding:26px">Aucune présence enregistrée.</p></div>`;
+  return`<div class="panel"><div class="panel-head"><div class="panel-title">Mes présences & absences</div>${nj>0?`<span class="badge bg-red">${nj} absence(s)</span>`:'<span class="badge bg-green">✓ Tout bon</span>'}</div>
+  ${pres.map(p=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);gap:8px">
+    <div style="display:flex;align-items:center;gap:9px;min-width:0">
+      <div style="width:8px;height:8px;border-radius:50%;flex-shrink:0;background:${p.statut==='Présent'?'var(--green)':p.statut==='Retard'?'var(--orange)':'var(--red)'}"></div>
+      <div style="min-width:0"><div style="font-size:0.84rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.cours}</div><div style="font-size:0.7rem;color:var(--muted)">${p.date}</div></div>
+    </div>
+    <span class="badge ${p.statut==='Présent'?'bg-green':p.statut==='Retard'?'bg-orange':'bg-red'}" style="flex-shrink:0">${p.statut}</span>
+  </div>`).join('')}
+  ${nj>0?`<div style="margin-top:12px;background:var(--red-light);border:1px solid #FECACA;border-radius:9px;padding:11px;font-size:0.79rem;color:#991B1B">⚠️ ${nj} absence(s). Fournissez un justificatif à l'administration.</div>`:''}</div>`;
+}
+
+// ======= BULLETIN ÉTUDIANT =======
+function pgStuBulletin(){
+  const notes=DB.get('notes').filter(n=>n.etu_id===CU.id);
+  const ns1=notes.filter(n=>n.semestre==='S1'),ns2=notes.filter(n=>n.semestre==='S2');
+  const mAll=calcMoy(notes),m1=calcMoy(ns1),m2=calcMoy(ns2);
+  const mv=mAll.n;const mention=mv>=16?'Très Bien':mv>=14?'Bien':mv>=12?'Assez Bien':'Passable';const admis=mv>=10;
+  return`<div class="panel" style="text-align:center">
+    <div style="font-size:2rem;margin-bottom:8px">📄</div>
+    <div style="font-family:var(--head);font-size:1.1rem;font-weight:700;margin-bottom:3px">Bulletin de Notes Final</div>
+    <div style="font-size:0.8rem;color:var(--muted);margin-bottom:16px">Année 2025–2026 · ${CU.niveau}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div style="background:var(--primary-light);border-radius:10px;padding:12px;border:1px solid #BFDBFE"><div style="font-size:0.71rem;color:var(--primary);font-weight:600;margin-bottom:3px">📘 Semestre 1</div><div style="font-family:var(--head);font-size:1.5rem;font-weight:700;color:var(--primary)">${m1.v}/20</div></div>
+      <div style="background:var(--purple-light);border-radius:10px;padding:12px;border:1px solid #DDD6FE"><div style="font-size:0.71rem;color:var(--purple);font-weight:600;margin-bottom:3px">📗 Semestre 2</div><div style="font-family:var(--head);font-size:1.5rem;font-weight:700;color:var(--purple)">${m2.v}/20</div></div>
+    </div>
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:left;margin-bottom:16px">
+      ${[['Étudiant(e)',CU.prenom+' '+CU.nom],['N° Étudiant',CU.id],['Filière',getFil(CU.filiere_id)],['Niveau',getNvL(CU.niveau)],['Scolarité',getPrix(CU.filiere_id,CU.niveau).toLocaleString()+' FCFA'],['Moy. S1',m1.v+'/20'],['Moy. S2',m2.v+'/20'],['Moy. générale',mAll.v+'/20'],['Mention',mention],['Décision',admis?'✅ ADMIS(E)':'❌ AJOURNÉ(E)']].map(([l,v])=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:0.8rem;gap:10px"><span style="color:var(--muted);flex-shrink:0">${l}</span><span style="font-weight:600;color:${l==='Décision'?(admis?'var(--green)':'var(--red)'):'var(--text)'};text-align:right">${v}</span></div>`).join('')}
+    </div>
+    <button onclick="dlBulletin()" class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;font-size:0.9rem">📄 Télécharger & Imprimer le bulletin</button>
+  </div>`;
+}
+
+// ======= TÉLÉCHARGEMENT BULLETIN PDF =======
+function dlBulletin(){
+  const notes=DB.get('notes').filter(n=>n.etu_id===CU.id);
+  const ns1=notes.filter(n=>n.semestre==='S1'),ns2=notes.filter(n=>n.semestre==='S2');
+  const mAll=calcMoy(notes),m1=calcMoy(ns1),m2=calcMoy(ns2);
+  const mv=mAll.n;const mention=mv>=16?'Très Bien':mv>=14?'Bien':mv>=12?'Assez Bien':'Passable';const admis=mv>=10;
+  const s=DB.obj('settings',{nom:'Institut Sainte Edwige',adresse:'Ouagadougou, Burkina Faso'});
+  const cl=DB.get('classes').find(c=>c.id===CU.classe_id);
+
+  function tableNotes(ns,sem){
+    if(!ns.length)return`<p style="color:#999;font-style:italic;padding:8px 0;font-size:9pt">Aucune note pour le ${sem}.</p>`;
+    const moy=calcMoy(ns);
+    return`<table><thead><tr><th>Matière</th><th>Coef</th><th>Note 1</th><th>Note 2</th><th>Moy. Module<br><small>((N1+N2)/2)</small></th><th>Note Pondérée<br><small>(Moy.×Coef)</small></th></tr></thead><tbody>
+    ${ns.map(n=>{const mM=moyMod(n.n1,n.n2).toFixed(2);const np=notePond(n.n1,n.n2,n.coef).toFixed(2);return`<tr><td><strong>${n.matiere}</strong></td><td class="center">${n.coef}</td><td class="center">${n.n1}/20</td><td class="center">${n.n2}/20</td><td class="center bold">${mM}/20</td><td class="center bold hl">${np}</td></tr>`;}).join('')}
+    <tr class="mrow"><td colspan="4" class="right">Σ Coef = ${ns.reduce((s,n)=>s+parseInt(n.coef),0)} · Moyenne ${sem} =</td><td colspan="2" class="center" style="color:${moy.n>=10?'#065F46':'#991B1B'};font-size:11pt">${moy.v}/20</td></tr>
+    </tbody></table>`;
+  }
+
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Bulletin ${CU.prenom} ${CU.nom}</title>
+<style>
+@page{size:A4;margin:1.8cm;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Arial,Helvetica,sans-serif;color:#1A1F3C;background:#fff;font-size:10pt;}
+.header{text-align:center;padding-bottom:14px;margin-bottom:16px;border-bottom:3px solid #3D5AF1;}
+.school-name{font-size:14pt;font-weight:bold;color:#3D5AF1;}
+.school-sub{color:#555;font-size:8.5pt;margin-top:3px;}
+.title-band{background:#3D5AF1;color:#fff;text-align:center;padding:8px;border-radius:6px;font-size:11pt;font-weight:bold;margin-bottom:14px;}
+.infos{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;background:#EEF1FE;padding:10px;border-radius:6px;border:1px solid #C7D0F8;margin-bottom:12px;}
+.info-row{font-size:8.5pt;display:flex;gap:4px;}
+.info-label{color:#6B7699;}
+.info-val{font-weight:600;color:#1A1F3C;}
+.formula-box{background:#F5F7FF;border:1px solid #C7D0F8;border-radius:5px;padding:8px 10px;margin-bottom:12px;font-size:8pt;color:#374151;line-height:1.7;}
+.moys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.moy-box{text-align:center;border-radius:6px;padding:9px;}
+h3{font-size:9.5pt;font-weight:bold;padding:6px 10px;border-radius:4px;margin-bottom:7px;}
+.s1{background:#EEF1FE;color:#2941D4;}
+.s2{background:#F3EFFE;color:#6D28D9;}
+table{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:8.5pt;}
+th{background:#3D5AF1;color:#fff;padding:6px 8px;text-align:center;font-size:8pt;}
+th:first-child{text-align:left;}
+td{padding:5px 8px;border-bottom:1px solid #eee;vertical-align:middle;}
+.center{text-align:center;}
+.right{text-align:right;}
+.bold{font-weight:bold;}
+.hl{background:#EEF1FE;}
+.mrow{background:#F0F9FF;font-weight:bold;}
+.result{text-align:center;background:${admis?'#E6FBF3':'#FEF0F0'};border:2px solid ${admis?'#0CC883':'#F03D3D'};border-radius:8px;padding:12px;margin-top:10px;}
+.mention{font-size:12pt;font-weight:bold;color:${admis?'#07A068':'#C02A2A'};}
+.sigs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:20px;padding-top:12px;border-top:1px solid #eee;}
+.sig-box{text-align:center;}
+.sig-line{height:35px;border-bottom:1px solid #1A1F3C;margin-bottom:4px;}
+.sig-label{font-size:7.5pt;color:#555;}
+.footer{text-align:center;margin-top:14px;color:#94A3B8;font-size:7.5pt;border-top:1px solid #E4E9F8;padding-top:10px;}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+</style></head><body>
+<div class="header">
+  <div class="school-name">✝️ ${s.nom}</div>
+  <div class="school-sub">${s.adresse||''} ${s.email?'· '+s.email:''}</div>
+</div>
+<div class="title-band">BULLETIN DE NOTES — ANNÉE ACADÉMIQUE 2025–2026</div>
+<div class="infos">
+  <div class="info-row"><span class="info-label">Étudiant(e) : </span><span class="info-val">${CU.prenom} ${CU.nom}</span></div>
+  <div class="info-row"><span class="info-label">N° Étudiant : </span><span class="info-val">${CU.id}</span></div>
+  <div class="info-row"><span class="info-label">Filière : </span><span class="info-val">${getFil(CU.filiere_id)}</span></div>
+  <div class="info-row"><span class="info-label">Niveau : </span><span class="info-val">${getNvL(CU.niveau)}</span></div>
+  ${cl?`<div class="info-row"><span class="info-label">Classe : </span><span class="info-val">${cl.nom}</span></div>`:''}
+  <div class="info-row"><span class="info-label">Scolarité : </span><span class="info-val">${getPrix(CU.filiere_id,CU.niveau).toLocaleString()} FCFA</span></div>
+</div>
+<div class="formula-box">
+  <strong>📊 Formule de calcul appliquée :</strong><br>
+  • <strong>Moyenne du module</strong> = (Note 1 + Note 2) ÷ 2 &nbsp;&nbsp;
+  • <strong>Note pondérée</strong> = Moy. module × Coefficient &nbsp;&nbsp;
+  • <strong>Moyenne générale</strong> = Σ(Notes pondérées) ÷ Σ(Coefficients totaux)
+</div>
+<div class="moys">
+  <div class="moy-box" style="background:#EEF1FE;border:1px solid #C7D0F8"><div style="font-size:8pt;color:#2941D4;font-weight:bold">📘 SEMESTRE 1</div><div style="font-size:18pt;font-weight:800;color:#2941D4">${m1.v}/20</div></div>
+  <div class="moy-box" style="background:#F3EFFE;border:1px solid #DDD6FE"><div style="font-size:8pt;color:#6D28D9;font-weight:bold">📗 SEMESTRE 2</div><div style="font-size:18pt;font-weight:800;color:#6D28D9">${m2.v}/20</div></div>
+</div>
+<h3 class="s1">📘 SEMESTRE 1</h3>${tableNotes(ns1,'S1')}
+<h3 class="s2">📗 SEMESTRE 2</h3>${tableNotes(ns2,'S2')}
+<div class="result">
+  <div style="font-size:10pt;font-weight:600;margin-bottom:4px">DÉCISION DU JURY</div>
+  <div class="mention">${admis?'✅ ADMIS(E)':'❌ AJOURNÉ(E)'} — Mention : ${mention}</div>
+  <div style="margin-top:5px;font-size:10pt;color:#374151">Moyenne générale annuelle : <strong>${mAll.v}/20</strong></div>
+</div>
+<div class="sigs">
+  <div class="sig-box"><div class="sig-line"></div><div class="sig-label">Le(La) Directeur(rice)</div></div>
+  <div class="sig-box"><div class="sig-line"></div><div class="sig-label">Responsable Scolarité</div></div>
+  <div class="sig-box"><div class="sig-line"></div><div class="sig-label">Cachet de l'établissement</div></div>
+</div>
+<div class="footer">Généré le ${new Date().toLocaleDateString('fr-FR')} · Sainte Edwige — Système de gestion scolaire</div>
+</body></html>`;
+
+  const w=window.open('','_blank','width=900,height=750');
+  if(!w){toast('Autorisez les popups pour imprimer','error');return;}
+  w.document.write(html);w.document.close();
+  w.onload=()=>{setTimeout(()=>{w.print();},600);};
+  toast('Bulletin prêt — Choisissez "Enregistrer en PDF"','info');
+}
+</script>
+</body>
+</html>
+HTMLEOF
